@@ -1,0 +1,103 @@
+{
+  "name": "Yogesh Singh Malik",
+  "email": "ysmworking@gmail.com",
+  "github": "https://github.com/Yogeshmalik",
+  "instagram": "https://www.instagram.com/thesixftperspective/",
+  "answers": [
+    "Hi, I’m Yogesh, a frontend engineer based in New Delhi. I’ve worked on everything from hotel booking tools to a tennis app. Outside work, you’ll usually find me on a basketball court.",
+    "I work with React, Next.js and TypeScript. I use AI tools to explore solutions and draft tests. Then I review the code and check how it behaves in the browser.",
+    "If your dashboard slows down as the data grows, I can help track down the cause. I also build new interfaces, connect them to your APIs, and make them work on smaller screens."
+  ],
+  "projects": [
+    {
+      "title": "Kheldhaara",
+      "field": "Sports",
+      "summary": "Live updates for a tennis community.",
+      "detail": "A tennis group needed one place to keep up with activity on court. I connected the React interface to Firebase so members can see changes without refreshing the page.",
+      "stack": "React · Firebase",
+      "url": "https://kheldhaara.com",
+      "image": "kheldhaara.jpg"
+    },
+    {
+      "title": "Novathes",
+      "field": "Healthcare SaaS",
+      "summary": "A multilingual website for a voice assistant.",
+      "detail": "I built the Next.js marketing pages and connected validated signup forms to Zoho CRM. The Elba dashboard was a separate part of my work, covering onboarding, permissions and Google Calendar. The company now operates as Kolsetu.",
+      "stack": "Next.js · Tailwind CSS",
+      "url": "https://kolsetu.com/",
+      "image": "elba-novathes.jpg"
+    },
+    {
+      "title": "TradePhal",
+      "field": "Fintech",
+      "summary": "What’s left after trading fees and taxes?",
+      "detail": "I built three calculators for Indian equity investors. Users can estimate proceeds, work backwards from a profit target or find a maximum buy price. I separated the decimal calculations from the interface so each charge can be tested independently.",
+      "stack": "React · Vite · Node.js",
+      "url": "https://tradephal.vercel.app/",
+      "image": ""
+    },
+    {
+      "title": "Kilam GPT",
+      "field": "AI interface",
+      "summary": "A conversational interface for AI replies.",
+      "detail": "I built a chat experience around a client and server. The interface keeps questions and responses together so you can follow the conversation.",
+      "stack": "Chat · Web app",
+      "url": "kilam-gpt",
+      "image": ""
+    },
+    {
+      "title": "Redux Toolkit",
+      "field": "Developer demo",
+      "summary": "The same state problem, two approaches.",
+      "detail": "I compared classic Redux and Redux Toolkit in JavaScript and added a React example with Vite. The examples show where actions, reducers and store configuration change.",
+      "stack": "Redux · JavaScript",
+      "url": "redux-toolkit-demo",
+      "image": ""
+    },
+    {
+      "title": "Elba Light",
+      "field": "Marketing",
+      "summary": "A look inside the Elba marketing frontend.",
+      "detail": "This is a code sample from the Novathes work. It shows how I organised responsive landing pages for medical practices using Next.js, Tailwind CSS and motion.",
+      "stack": "Next.js · Framer Motion",
+      "url": "askelbalight",
+      "image": ""
+    }
+  ],
+  "experience": [
+    [
+      "IndianOil",
+      "Enterprise reporting",
+      "Through Maxworth, I rebuilt reporting screens for senior officers in React. I worked on role-based navigation, reusable AG Grid tables and Excel and PDF exports."
+    ],
+    [
+      "Tripjack",
+      "Travel technology",
+      "On the Hotels team through Supersourcing, I worked on hotel search and booking changes, migrated React components and reduced unnecessary rendering in long result lists."
+    ],
+    [
+      "Consulting",
+      "SaaS, education & housing",
+      "For Novathes, I worked on Elba’s onboarding, calendar sync and access controls. At Veerpath Defence Academy, I built and validated student forms. For SSYStem PG, I built a housing website."
+    ],
+    [
+      "Vaionex APAC",
+      "Digital wallets",
+      "I worked on React migration and API integrations for wallet interfaces, including fixes to existing user flows."
+    ],
+    [
+      "Trendsetters",
+      "Skills assessment",
+      "I built responsive screens with React and Tailwind CSS and connected them to Firebase and Firestore."
+    ]
+  ],
+  "skills": [
+    ["Interfaces", "React, Next.js, TypeScript, JavaScript, Tailwind CSS"],
+    [
+      "Data & performance",
+      "Redux Toolkit, AG Grid, virtualisation, lazy loading"
+    ],
+    ["Integrations", "REST APIs, Firebase, AWS Amplify, Cognito, Zoho CRM"],
+    ["AI-assisted development", "Claude, Codex, GitHub Copilot, Gemini"]
+  ]
+}
