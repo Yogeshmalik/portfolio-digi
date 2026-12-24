@@ -1,30 +1,39 @@
-# Yogesh Singh Malik | Frontend portfolio
+# Yogesh Singh Malik
 
-React and Vite. Use Node 24 and npm. Run from the folder containing package.json.
+Frontend engineer in New Delhi. I build React and Next.js interfaces for booking tools, reporting dashboards and customer-facing websites.
+
+I worked on hotel search at Tripjack, internal reporting at IndianOil and onboarding for Elba at Novathes. Outside work, I play basketball and take photos.
+
+| Project | What I built |
+| --- | --- |
+| [Kheldhaara](https://kheldhaara.com) | Live updates for a tennis community |
+| [Novathes](https://kolsetu.com) | Multilingual pages and signup flows for Elba |
+| [TradePhal](https://tradephal.vercel.app) | Calculators for net proceeds, target profit and purchase price |
+
+[GitHub](https://github.com/Yogeshmalik) · [Blog](https://medium.com/@ballerbytes) · [Instagram](https://www.instagram.com/thesixftperspective/) · ysmworking@gmail.com
+
+## Run locally
+
+Clone your fork and open the folder containing package.json. Use Node.js 24 and npm.
 
 ```sh
-npm i
+npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. No credentials or separate API needed. npm start also works. Use npm test for content and asset checks, npm run build for dist, and npm run preview for a local production preview. The app expects a domain root.
+Open the address printed by Vite. No keys are needed. Run `npm test` for content checks and `npm run build` to generate `dist/`. Use `npm run preview` to inspect that build.
 
-## Updating an old checkout
+## Personalise your fork
 
-Keep a backup or use a new branch. The archive is a complete source tree. Replace the old src and public directories in full, then copy the new root files, including .gitignore. Preserve .git, unrelated work and deployment settings. Remove the old .eslintcache, resume-screenshot.jpg and generated build directory if present. Avoid merging public folders because that would publish the previous résumé as well. Use npm ci for a clean install with the lockfile. A source migration cannot remove earlier Git commits or copies of previous deployments.
+- Edit `src/resumeData.json` for experience, links, skills and projects. The first three projects appear on the homepage. Adjust the card artwork and demo in `src/main.jsx` when replacing them.
+- Update the introduction and navigation in `src/main.jsx`, the metadata and fallback address in `index.html`, and the colours in `src/style.css`.
+- Replace the photos, logos, PDF and voice clips in `public/` before publishing. The draggable Three.js character in `src/scene.js` loads separately. Drag it or use the arrow keys, and press Home to reset. Browsers without WebGL 2 display the SVG in `src/Portrait.jsx`. The English and Hindi recordings have matching transcripts in `src/resumeData.json` and `src/hindi.json`. Keep the same order for both languages. Mouth movement samples are stored every 50 ms in `src/envelope.json` and `src/hiLevels.json`. Update both downloadable profiles when changing your work history. Remove the Guide component if you prefer a silent page.
 
-## Editing
+## Deploy from GitHub
 
-- src/resumeData.json holds experience, projects, links, skills and transcripts. The first three projects are featured. The other three use GitHub repository names. Update the corresponding icons and the TradePhal demo in src/main.jsx when changing project types.
-- src/main.jsx contains navigation, hero, cases and about copy. Update index.html metadata and the fallback email too.
-- src/Guide.jsx draws the character. The three MP3 files are synthetic narration. The matching src/envelope.json arrays store one amplitude digit per 50 ms for optional mouth animation. Update the transcript and amplitude data together if replacing a clip.
-- public/Yogesh-Malik-Profile.pdf is a separate static professional profile. Update it manually when your work changes. Keep detailed employment history in the application résumé.
-- The TradePhal slider is a simplified gross result before fees and taxes.
+1. Import the repository into Netlify. Use the production branch, build command `npm run build` and publish directory `dist`. The included configuration supplies those build settings.
+2. Enable form detection in Forms and redeploy. Check that the form named `enquiry` appears.
+3. Under Forms → Submission notifications, add an email notification for that form. Set your own recipient address and confirm it if prompted.
+4. Submit a test on the deployed domain. Check both Forms and the recipient inbox. Future pushes to the connected production branch trigger new builds.
 
-## Netlify contact
-
-The supplied netlify.toml selects Node 24, npm run build, dist and the production form flag. Enable form detection under Forms in the Netlify project, then deploy from the repository root. If the dashboard has old build overrides, match the settings above. Check that the enquiry form is detected. Under Forms > Submission notifications, add an email notification for enquiry to ysmworking@gmail.com and confirm the address if prompted. Submit one test from the deployed domain and verify both the submission and inbox. The sender sees an inline confirmation after a successful POST. There is no automated reply email.
-
-The included Netlify build ZIP can also be extracted and its contents deployed manually to a Netlify site with form detection enabled. On other hosts use the default npm run build without VITE_NETLIFY_FORMS. This keeps the visible email and copy button and disables form submission. Never enable the flag on a plain static host that does not handle POST requests.
-
-[Setup](https://docs.netlify.com/manage/forms/setup/) · [Notifications](https://docs.netlify.com/manage/forms/notifications/)
+The contact form stays visible locally. Vite development mode shows a preview notice on submission. Only Netlify processes live messages. For another hosting provider, replace the POST handler in `src/Contact.jsx`. Keep the static form in `index.html` in sync with the React fields for Netlify detection.

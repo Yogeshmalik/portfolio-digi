@@ -4,7 +4,7 @@ import "@fontsource-variable/manrope/index.css";
 import {
   ArrowUpRight,
   ArrowDown,
-  ArrowRight,
+  ArrowUp,
   Download,
   Menu,
   X,
@@ -15,16 +15,84 @@ import {
   Monitor,
 } from "lucide-react";
 import "./style.css";
-import data from "./resumeData.json";
+import { useLanguage, Provider } from "./Language";
 import Contact from "./Contact";
+import { Experience, About } from "./Background";
+import { SiGithub, SiMedium } from "react-icons/si";
 import Guide from "./Guide";
 
+function Top() {
+  const { t } = useLanguage();
+  const [show, set] = useState(false);
+  useEffect(() => {
+    const update = () => set(scrollY > 340);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return (
+    <a
+      href="#home"
+      aria-label={t("Back to top", "ऊपर जाएँ")}
+      className={"toTop " + (show ? "visible" : "")}
+      tabIndex={show ? 0 : -1}
+      aria-hidden={!show}
+    >
+      <ArrowUp />
+    </a>
+  );
+}
 function Header() {
+  const { isHindi, t, toggle } = useLanguage();
+  const [active, activate] = useState("home");
+  useEffect(() => {
+    const sections = ["work", "experience", "about", "contact"].map((id) =>
+      document.getElementById(id),
+    );
+    const update = () => {
+      let current = "home";
+      for (const section of sections)
+        if (section.getBoundingClientRect().top <= window.innerHeight * 0.28)
+          current = section.id;
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2
+      )
+        current = "contact";
+      activate(current);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
   const [open, set] = useState(false);
+  const menu = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e) => {
+      if (!e.target.closest("header")) set(false);
+    };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("focusin", away);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("focusin", away);
+    };
+  }, [open]);
   return (
     <header
       onKeyDown={(e) => {
-        if (e.key === "Escape") set(false);
+        if (e.key === "Escape" && open) {
+          set(false);
+          menu.current.focus();
+        }
       }}
     >
       <div
@@ -35,26 +103,59 @@ function Header() {
       >
         <a className="brand" href="#home">
           <img width="36" height="36" alt="" src="/mark.svg" />
-          Yogesh Malik
+          {t("Yogesh", "योगेश")}
         </a>
-        <nav className={open ? "show" : ""}>
-          {["Work", "Experience", "About"].map((n) => (
-            <a href={"#" + n.toLowerCase()} key={n}>
-              {n}
+        <nav id="navigation" className={open ? "show" : ""}>
+          {["Home", "Work", "Experience", "About"].map((n) => (
+            <a
+              href={"#" + n.toLowerCase()}
+              key={n}
+              aria-current={active === n.toLowerCase() ? "location" : undefined}
+            >
+              {isHindi
+                ? {
+                    Home: "होम",
+                    Work: "प्रोजेक्ट",
+                    Experience: "अनुभव",
+                    About: "परिचय",
+                  }[n]
+                : n}
             </a>
           ))}
-          <a href={data.github}>
-            GitHub <ArrowUpRight />
-          </a>
         </nav>
-        <a className="dark" href="#contact">
-          Let’s talk <ArrowUpRight />
-        </a>
+        <div className="actions">
+          <button
+            className="language"
+            onClick={() => {
+              toggle();
+              set(false);
+            }}
+            lang={isHindi ? "en" : "hi"}
+            aria-label={isHindi ? "Switch to English" : "हिंदी में देखें"}
+          >
+            {isHindi ? "English" : "हिंदी"}
+          </button>
+          <a
+            className="dark"
+            aria-current={active === "contact" ? "location" : undefined}
+            href="#contact"
+          >
+            {t("Let’s talk", "बात करें")} <ArrowUpRight />
+          </a>
+        </div>
         <button
-          aria-label="Toggle menu"
+          ref={menu}
+          aria-controls="navigation"
+          aria-label={t("Toggle menu", "मेन्यू खोलें या बंद करें")}
           className="menu"
           aria-expanded={open}
-          onClick={() => set(!open)}
+          onClick={() => {
+            set(!open);
+            if (!open)
+              requestAnimationFrame(() =>
+                document.querySelector("nav a")?.focus({ preventScroll: true }),
+              );
+          }}
         >
           {open ? <X /> : <Menu />}
         </button>
@@ -64,12 +165,13 @@ function Header() {
 }
 
 function Demo() {
+  const { t } = useLanguage();
   const [price, set] = useState(120);
   return (
     <div className="demo">
-      <small>Interactive example</small>
+      <small>{t("Try a sale", "बेचने का भाव बदलकर देखें")}</small>
       <label>
-        Sell price per share · ₹{price}
+        {t("Sell price per share", "एक शेयर का बिक्री भाव")} · ₹{price}
         <input
           type="range"
           min="75"
@@ -79,17 +181,25 @@ function Demo() {
         />
       </label>
       <output>
-        Gross {price < 100 ? "loss" : "profit"} · ₹{Math.abs(price - 100) * 10}
+        {price === 100
+          ? t("Break-even", "न मुनाफ़ा, न नुकसान")
+          : price < 100
+            ? t("Gross loss", "कुल नुकसान")
+            : t("Gross profit", "कुल मुनाफ़ा")}{" "}
+        · ₹{Math.abs(price - 100) * 10}
       </output>
       <p>
-        10 shares bought at ₹100 each. This example excludes charges and taxes.
-        Open TradePhal for the full calculation.
+        {t(
+          "10 shares bought at ₹100 each. This example excludes charges and taxes. Open TradePhal for the full calculation.",
+          "मान लीजिए आपने ₹100 के भाव पर 10 शेयर खरीदे। इसमें शुल्क और टैक्स शामिल नहीं हैं। पूरा हिसाब TradePhal पर देखें।",
+        )}
       </p>
     </div>
   );
 }
 
 function Case({ project: p, close }) {
+  const { t, data } = useLanguage();
   const ref = useRef();
   useEffect(() => {
     const dialog = ref.current;
@@ -108,14 +218,19 @@ function Case({ project: p, close }) {
       <article>
         <button
           className="dismiss"
-          aria-label="Close project"
+          aria-label={t("Close project", "प्रोजेक्ट बंद करें")}
           onClick={() => ref.current.close()}
         >
           <X />
         </button>
         <small>{p.field}</small>
         <h2 id="case">{p.title}</h2>
-        {p.image && <img src={"/" + p.image} alt={p.title + " interface"} />}
+        {p.image && (
+          <img
+            src={"/" + p.image}
+            alt={p.title + t(" interface", " की स्क्रीन")}
+          />
+        )}
         <p>{p.detail}</p>
         {p.title === "TradePhal" && <Demo />}
         <a
@@ -125,10 +240,10 @@ function Case({ project: p, close }) {
           href={p.url.startsWith("https") ? p.url : data.github + "/" + p.url}
         >
           {!p.url.startsWith("https")
-            ? "View code"
+            ? t("View code", "कोड देखें")
             : p.title === "Novathes"
-              ? "Visit Kolsetu"
-              : "Open website"}
+              ? t("Visit Kolsetu", "Kolsetu पर जाएँ")
+              : t("Open website", "वेबसाइट देखें")}
           <ArrowUpRight />
         </a>
       </article>
@@ -137,22 +252,24 @@ function Case({ project: p, close }) {
 }
 
 function Projects() {
+  const { t, data } = useLanguage();
   const [more, expand] = useState(false),
     [selected, set] = useState(null);
   return (
     <section id="work" className="tint">
       <div className="wrap">
-        <small>Project portfolio</small>
         <h2>
-          Selected work<span>.</span>
+          {t("What I’ve built", "मेरे प्रोजेक्ट")}
+          <span>.</span>
         </h2>
-        <div className="grid">
-          {data.projects.slice(0, more ? 6 : 3).map((p, i) => {
-            const Icon = [MessagesSquare, Layers, Monitor][i - 3];
+        <div className="grid" id="project-grid">
+          {data.projects.map((p, i) => {
+            const Icon = [Monitor, Layers, MessagesSquare][i - 5] || Monitor;
             return (
               <button
                 key={p.title}
                 className="card"
+                hidden={i >= 3 && !more}
                 onClick={() => set(p)}
                 aria-haspopup="dialog"
               >
@@ -194,18 +311,23 @@ function Projects() {
         </div>
         <button
           className="outline more"
+          aria-controls="project-grid"
           aria-expanded={more}
           onClick={(e) => {
             const control = e.currentTarget;
             const grid = control.previousElementSibling;
             expand(!more);
             requestAnimationFrame(() => {
-              (more ? control : grid.children[3])?.focus();
+              const target = more ? control : grid.children[3];
+              target.focus({ preventScroll: true });
+              target.scrollIntoView({ block: more ? "center" : "nearest" });
             });
           }}
         >
           {more ? <Minus /> : <Plus />}
-          {more ? "Show less" : "See more projects"}
+          {more
+            ? t("Show less", "कम दिखाएँ")
+            : t("See more projects", "और प्रोजेक्ट देखें")}
         </button>
         {selected && <Case project={selected} close={() => set(null)} />}
       </div>
@@ -214,10 +336,11 @@ function Projects() {
 }
 
 function App() {
+  const { isHindi, t, data } = useLanguage();
   return (
     <>
       <a href="#work" className="skip">
-        Skip to work
+        {t("Skip to work", "सीधे प्रोजेक्ट पर जाएँ")}
       </a>
       <Header />
       <main>
@@ -225,98 +348,63 @@ function App() {
           <div>
             <div className="available">
               <i />
-              Open to full-time & freelance work
+              {t(
+                "Open to full-time & freelance work",
+                "फुल-टाइम और फ़्रीलांस काम के लिए उपलब्ध",
+              )}
             </div>
             <h1>
-              Yogesh
-              <br />
-              Singh Malik<span>.</span>
+              {t("Yogesh", "योगेश")}
+              <span>.</span>
             </h1>
             <h3>
-              Frontend Engineer <span>·</span> React & Next.js
+              {t("Frontend Engineer", "फ्रंटएंड इंजीनियर")} <span>·</span> React &
+              Next.js
             </h3>
             <p>
-              I build fast, accessible interfaces for products people use every
-              day, from hotel booking tools to investment calculators. I use AI
-              to explore ideas, debug and test my work.
+              {t(
+                "I build dashboards, booking tools and websites. I’ve helped make hotel searches smoother at Tripjack and turned complex reports into usable tables at IndianOil.",
+                "मैं डैशबोर्ड, बुकिंग टूल और वेबसाइट बनाता हूँ। Tripjack में होटल खोजना आसान बनाया और IndianOil की जटिल रिपोर्ट ऐसे टेबल में बदलीं जिनमें ज़रूरी जानकारी जल्दी मिल जाए।",
+              )}
             </p>
+            <div className="socials">
+              {" "}
+              <a href={data.blog}>
+                <SiMedium /> {t("Blog", "ब्लॉग")}
+              </a>
+              <a href={data.github}>
+                <SiGithub /> GitHub
+              </a>
+            </div>
             <div className="row">
               <a className="primary" href="#work">
-                Explore work <ArrowDown />
+                {t("Explore work", "मेरा काम देखें")} <ArrowDown />
               </a>
-              <a className="outline" href="/Yogesh-Malik-Profile.pdf" download>
+              <a
+                className="outline"
+                href={
+                  isHindi ? "/Yogesh-Malik-HI.pdf" : "/Yogesh-Malik-Profile.pdf"
+                }
+                download
+              >
                 <Download />
-                Project profile
+                {t("Project profile", "प्रोजेक्ट प्रोफ़ाइल")}
               </a>
             </div>
           </div>
           <Guide />
         </section>
         <Projects />
-        <section className="wrap columns" id="experience">
-          <div>
-            <small>Industry experience</small>
-            <h2>
-              Where I’ve
-              <br />
-              contributed<span>.</span>
-            </h2>
-            <p>
-              From enterprise reporting to travel and healthcare, here’s what I
-              worked on with each team.
-            </p>
-          </div>
-          <div>
-            {data.experience.map(([name, area, detail], i) => (
-              <details key={name} open={i === 0}>
-                <summary>
-                  <div>
-                    <h3>{name}</h3>
-                    {area}
-                  </div>
-                  <Plus />
-                </summary>
-                <p>{detail}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-        <section className="tint" id="about">
-          <div className="wrap columns">
-            <div>
-              <img
-                className="photo"
-                src="/profilepic.jpg"
-                loading="lazy"
-                alt="Yogesh Singh Malik"
-              />
-              <small>New Delhi, India</small>
-              <h2>
-                About me<span>.</span>
-              </h2>
-              <p>
-                I studied IT at the Army Institute of Technology, Pune, and
-                played competitive basketball, netball and korfball. My interest
-                in sport also found its way into my work with Kheldhaara.
-              </p>
-              <p>
-                I use AI coding tools to compare approaches and draft tests. I
-                review the changes and check the result in the browser.
-              </p>
-            </div>
-            <div>
-              {data.skills.map(([title, list]) => (
-                <div key={title} className="skill">
-                  <h3>{title}</h3>
-                  <p>{list}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Experience />
+        <About />{" "}
       </main>
       <Contact />
+      <Top />
     </>
   );
 }
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(
+  <Provider>
+    <App />
+  </Provider>,
+);

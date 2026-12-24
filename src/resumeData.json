@@ -4,8 +4,8 @@
   "github": "https://github.com/Yogeshmalik",
   "instagram": "https://www.instagram.com/thesixftperspective/",
   "answers": [
-    "Hi, I’m Yogesh, a frontend engineer based in New Delhi. I’ve worked on everything from hotel booking tools to a tennis app. Outside work, you’ll usually find me on a basketball court.",
-    "I work with React, Next.js and TypeScript. I use AI tools to explore solutions and draft tests. Then I review the code and check how it behaves in the browser.",
+    "Hi, I’m Yogesh, a frontend engineer from Delhi. Growing up in an Army family, I changed schools a lot. My way of making friends was pretty simple. Find the basketball court and ask, can I play? I’m still happiest working with a team. And if we work together, the first thing I’ll ask is, can you show me the part of your day that takes way too many clicks?",
+    "I build web applications with React, Next.js and TypeScript. Take a hotel search page. When you type a city, I wait for a pause before sending the request. When hundreds of hotels come back, I only render the rows you can see. I also build dashboards, connect sign-in and calendar services, and use tools like Claude and Copilot to help me test the tricky cases.",
     "If your dashboard slows down as the data grows, I can help track down the cause. I also build new interfaces, connect them to your APIs, and make them work on smaller screens."
   ],
   "projects": [
@@ -37,12 +37,30 @@
       "image": ""
     },
     {
-      "title": "Kilam GPT",
-      "field": "AI interface",
-      "summary": "A conversational interface for AI replies.",
-      "detail": "I built a chat experience around a client and server. The interface keeps questions and responses together so you can follow the conversation.",
-      "stack": "Chat · Web app",
-      "url": "kilam-gpt",
+      "title": "Veerpath",
+      "field": "Education",
+      "summary": "Student enquiries for a defence academy.",
+      "detail": "I built responsive forms for Veerpath Defence Academy. Field-level checks let students correct missing or invalid details before they submit an enquiry.",
+      "stack": "Forms · Validation",
+      "url": "https://www.veerpath.com/",
+      "image": "veerpath.jpg"
+    },
+    {
+      "title": "SSYStem PG",
+      "field": "Housing",
+      "summary": "A place to explore accommodation in Gurugram.",
+      "detail": "I built a mobile-friendly website for SSYStem PG so prospective residents can browse the property, see the amenities and get in touch.",
+      "stack": "Responsive web design",
+      "url": "https://pg-ssys.vercel.app/",
+      "image": "ssys.jpg"
+    },
+    {
+      "title": "Elba Light",
+      "field": "Marketing",
+      "summary": "A look inside the Elba marketing frontend.",
+      "detail": "This is a code sample from the Novathes work. It shows how I organised responsive landing pages for medical practices using Next.js, Tailwind CSS and motion.",
+      "stack": "Next.js · Framer Motion",
+      "url": "askelbalight",
       "image": ""
     },
     {
@@ -55,41 +73,99 @@
       "image": ""
     },
     {
-      "title": "Elba Light",
-      "field": "Marketing",
-      "summary": "A look inside the Elba marketing frontend.",
-      "detail": "This is a code sample from the Novathes work. It shows how I organised responsive landing pages for medical practices using Next.js, Tailwind CSS and motion.",
-      "stack": "Next.js · Framer Motion",
-      "url": "askelbalight",
+      "title": "Kilam GPT",
+      "field": "Conversational UI",
+      "summary": "A chat interface that keeps questions and replies together.",
+      "detail": "I built a chat experience around a client and server. The interface keeps questions and responses together so you can follow the conversation.",
+      "stack": "Chat · Web app",
+      "url": "kilam-gpt",
       "image": ""
     }
   ],
   "experience": [
-    [
-      "IndianOil",
-      "Enterprise reporting",
-      "Through Maxworth, I rebuilt reporting screens for senior officers in React. I worked on role-based navigation, reusable AG Grid tables and Excel and PDF exports."
-    ],
-    [
-      "Tripjack",
-      "Travel technology",
-      "On the Hotels team through Supersourcing, I worked on hotel search and booking changes, migrated React components and reduced unnecessary rendering in long result lists."
-    ],
-    [
-      "Consulting",
-      "SaaS, education & housing",
-      "For Novathes, I worked on Elba’s onboarding, calendar sync and access controls. At Veerpath Defence Academy, I built and validated student forms. For SSYStem PG, I built a housing website."
-    ],
-    [
-      "Vaionex APAC",
-      "Digital wallets",
-      "I worked on React migration and API integrations for wallet interfaces, including fixes to existing user flows."
-    ],
-    [
-      "Trendsetters",
-      "Skills assessment",
-      "I built responsive screens with React and Tailwind CSS and connected them to Firebase and Firestore."
-    ]
+    {
+      "name": "IndianOil",
+      "field": "Enterprise reporting · via Maxworth",
+      "logo": "iocl.jpg",
+      "projects": [
+        [
+          "iSmart 2.0",
+          "I helped migrate a legacy reporting portal to React and Tailwind CSS. Senior officers could navigate reports by role, filter data in reusable AG Grid tables and export results to Excel or PDF."
+        ],
+        [
+          "Indian Oil RFC",
+          "I built screens in Next.js for permission requests that needed approval at different levels of the organisation."
+        ]
+      ]
+    },
+    {
+      "name": "Tripjack",
+      "field": "Travel · via Supersourcing",
+      "logo": "tripjack.png",
+      "projects": [
+        [
+          "Hotels & Pluto dashboard",
+          "I worked on hotel search, carts and booking amendments. I debounced search requests and used virtualisation so long result lists only rendered the rows in view."
+        ],
+        [
+          "React migration",
+          "I moved class components to hooks during the React 16 to 18 upgrade, migrated state to Redux Toolkit and added Google Analytics events to the booking flow."
+        ]
+      ]
+    },
+    {
+      "name": "Consulting",
+      "field": "Healthcare, education & housing",
+      "logo": "",
+      "projects": [
+        [
+          "Novathes · Elba",
+          "I worked on practice onboarding, role-based access and Google Calendar sync. I used AWS Amplify and Cognito to connect the dashboard to each practice’s account."
+        ],
+        [
+          "Novathes · Business website",
+          "I built multilingual Next.js pages and connected newsletter and waitlist forms to Zoho CRM. Novathes now operates as Kolsetu."
+        ],
+        [
+          "Veerpath Defence Academy",
+          "I built application forms for students and added field-level validation so they could correct entries before submitting."
+        ],
+        [
+          "SSYStem PG",
+          "I built a responsive housing website for people looking for accommodation in Gurugram."
+        ]
+      ]
+    },
+    {
+      "name": "Vaionex APAC",
+      "field": "Digital wallets & web platforms",
+      "logo": "vaionex.webp",
+      "projects": [
+        [
+          "Relysia · Bitcoin wallet",
+          "I connected wallet screens to APIs and fixed issues in existing user flows."
+        ],
+        [
+          "BSV Blockchain",
+          "I worked on React interfaces and integrated third-party applications."
+        ],
+        [
+          "AI Forge London · MATRX",
+          "I built dynamic forms and reusable components for the MATRX web application."
+        ]
+      ]
+    },
+    {
+      "name": "Trendsetters",
+      "field": "Skills assessment",
+      "logo": "trendsetters.png",
+      "projects": [
+        [
+          "Assessment platform",
+          "I built responsive React and Tailwind CSS screens, connected them to Firestore and used Firebase Storage and Hosting."
+        ]
+      ]
+    }
   ],
   "skills": [
     ["Interfaces", "React, Next.js, TypeScript, JavaScript, Tailwind CSS"],
@@ -98,6 +174,22 @@
       "Redux Toolkit, AG Grid, virtualisation, lazy loading"
     ],
     ["Integrations", "REST APIs, Firebase, AWS Amplify, Cognito, Zoho CRM"],
-    ["AI-assisted development", "Claude, Codex, GitHub Copilot, Gemini"]
+    ["Development tools", "Claude, Codex, GitHub Copilot, Gemini"]
+  ],
+  "blog": "https://medium.com/@ballerbytes",
+  "about": [
+    "My father served in the Army, so I grew up moving between Army Public Schools across India. A new school usually meant a new basketball court. Joining a game was the easiest way to get to know people.",
+    "I studied IT at the Army Institute of Technology in Pune. Playing three team sports taught me to watch how a team works before deciding where I can be useful.",
+    "That interest in sport followed me into development. Kheldhaara started with a tennis group that needed a way to keep everyone up to date."
+  ],
+  "activities": [
+    [
+      "A new team in every city",
+      "I played basketball for Pune University and earned an AWES sports scholarship after making the Pune district team. Back in Delhi, I also competed in netball and korfball. One memory I still carry is being named Best Sports Person at AIT."
+    ],
+    [
+      "The jerseys were my job, too",
+      "For four years, I designed our college basketball jerseys in Photoshop. Seeing a design go from my laptop to a whole team running onto the court was a thrill. These days, I take my camera along when I travel."
+    ]
   ]
 }
