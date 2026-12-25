@@ -129,13 +129,6 @@ header {
 .choices button {
   border: 1px solid #bccdc7;
 }
-.outline:hover,
-.choices button:hover,
-.choices button[aria-pressed="true"] {
-  background: #def6ee;
-  color: #005e52;
-  border-color: #118370;
-}
 .row {
   gap: 14px;
   flex-wrap: wrap;
@@ -790,10 +783,6 @@ body:has(dialog[open], input:focus, textarea:focus) .toTop {
   height: 20px;
   transition: transform 0.35s ease-in-out;
 }
-.company > button:hover .toggle,
-.company > button[aria-expanded="true"] .toggle {
-  background: #d9f3e9;
-}
 .company > button[aria-expanded="true"] .toggle svg {
   transform: rotate(180deg);
 }
@@ -1195,9 +1184,6 @@ nav a[aria-current]::after {
     700 14px "Manrope Variable",
     "Noto Sans Devanagari Variable",
     sans-serif;
-}
-.language:hover {
-  background: var(--wash);
 }
 :lang(hi) {
   font-family: "Manrope Variable", "Noto Sans Devanagari Variable", sans-serif;

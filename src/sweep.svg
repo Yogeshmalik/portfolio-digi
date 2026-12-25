@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 300" preserveAspectRatio="none" fill="none" stroke="white">
+  <path d="M-10 156 C223 8 403 248 593 181 S874 21 1080 133 S1339 212 1450 91" stroke-width="2.2"/>
+  <path d="M-10 184 C220 -8 412 241 592 170 S867 44 1082 141 S1340 229 1450 106" opacity=".52" stroke-width="1.4"/>
+  <path d="M-10 130 C240 27 417 253 594 191 S886 -4 1074 124 S1339 192 1450 72" opacity=".38" stroke-width="1.2"/>
+</svg>
