@@ -2,12 +2,12 @@
 
 Frontend engineer in New Delhi. I build React and Next.js interfaces for booking tools, reporting dashboards and customer-facing websites.
 
-I worked on hotel search at Tripjack, internal reporting at IndianOil and onboarding for Elba at Novathes. Outside work, I play basketball and take photos.
+I worked on hotel search at Tripjack, internal reporting at IndianOil and onboarding for Elba at Novathes. Outside work, I play basketball and enjoy travelling.
 
-| Project                                   | What I built                                                   |
-| ----------------------------------------- | -------------------------------------------------------------- |
-| [Kheldhaara](https://kheldhaara.com)      | Live updates for a tennis community                            |
-| [Novathes](https://kolsetu.com)           | Multilingual pages and signup flows for Elba                   |
+| Project | What I built |
+| --- | --- |
+| [Kheldhaara](https://kheldhaara.com) | Live updates for a tennis community |
+| [Novathes](https://kolsetu.com) | Multilingual pages and signup flows for Elba |
 | [TradePhal](https://tradephal.vercel.app) | Calculators for net proceeds, target profit and purchase price |
 
 [GitHub](https://github.com/Yogeshmalik) · [Blog](https://medium.com/@ballerbytes) · [Instagram](https://www.instagram.com/thesixftperspective/) · ysmworking@gmail.com
@@ -40,3 +40,9 @@ Open the address printed by Vite. No keys are needed. Run `npm test` for content
 4. Submit a test on the deployed domain. Check both Forms and the recipient inbox. Future pushes to the connected production branch trigger new builds.
 
 The contact form stays visible locally. Vite development mode shows a preview notice on submission. Only Netlify processes live messages. For another hosting provider, replace the POST handler in `src/Contact.jsx`. Keep the static form in `index.html` in sync with the React fields for Netlify detection.
+
+## Search visibility
+
+The build renders the React page into HTML, including the profile, project summaries and company contributions. It generates the canonical URL, social preview, structured profile data, robots.txt and sitemap.xml. Set the public site URL in `scripts/prerender.mjs` and change the handle, title and description in each profile before publishing a fork.
+
+After deploying, verify the production URL in Google Search Console, submit `sitemap.xml`, then inspect the homepage and request indexing. A successful build or indexing request does not guarantee inclusion in results.

@@ -168,28 +168,37 @@
     }
   ],
   "skills": [
-    ["Interfaces", "React, Next.js, TypeScript, JavaScript, Tailwind CSS"],
+    [
+      "Interfaces",
+      "React, Next.js, TypeScript, JavaScript, Tailwind CSS"
+    ],
     [
       "Data & performance",
       "Redux Toolkit, AG Grid, virtualisation, lazy loading"
     ],
-    ["Integrations", "REST APIs, Firebase, AWS Amplify, Cognito, Zoho CRM"],
-    ["Development tools", "Claude, Codex, GitHub Copilot, Gemini"]
+    [
+      "Integrations",
+      "REST APIs, Firebase, AWS Amplify, Cognito, Zoho CRM"
+    ],
+    [
+      "Development tools",
+      "Claude, Codex, GitHub Copilot, Gemini"
+    ]
   ],
   "blog": "https://medium.com/@ballerbytes",
   "about": [
     "My father served in the Army, so I grew up moving between Army Public Schools across India. A new school usually meant a new basketball court. Joining a game was the easiest way to get to know people.",
-    "I studied IT at the Army Institute of Technology in Pune. Playing three team sports taught me to watch how a team works before deciding where I can be useful.",
+    "I studied IT at the Army Institute of Technology in Pune. For four seasons I also designed our basketball jerseys in Photoshop. Seeing the whole team walk onto the court in something I’d designed is still one of my favourite memories.",
     "That interest in sport followed me into development. Kheldhaara started with a tennis group that needed a way to keep everyone up to date."
   ],
   "activities": [
     [
       "A new team in every city",
-      "I played basketball for Pune University and earned an AWES sports scholarship after making the Pune district team. Back in Delhi, I also competed in netball and korfball. One memory I still carry is being named Best Sports Person at AIT."
+      "I represented South West Delhi at the Delhi Senior State Championship and played basketball for Pune University. Making the Pune district team earned me an AWES sports scholarship. I also competed in netball and korfball, and AIT named me Best Sports Person."
     ],
     [
-      "The jerseys were my job, too",
-      "For four years, I designed our college basketball jerseys in Photoshop. Seeing a design go from my laptop to a whole team running onto the court was a thrill. These days, I take my camera along when I travel."
+      "This time, I choose the city",
+      "When I was growing up, my father’s next Army posting decided which city we’d see next. These days I get to choose. I still love that feeling of arriving somewhere new, especially when the route involves a suspension bridge in the hills."
     ]
   ],
   "ui": {
@@ -203,7 +212,7 @@
     "invalidEmail": "Enter an email like name@example.com.",
     "missingMessage": "Please write a message.",
     "invalidPhone": "Enter 7–15 digits or leave this blank.",
-    "title": "Yogesh Singh Malik | Frontend Engineer · React & Next.js",
+    "title": "Yogesh Singh Malik (yogeshsm) | React & Next.js Frontend Engineer",
     "backToTop": "Back to top",
     "firstName": "Yogesh",
     "contactAction": "Let’s talk.",
@@ -212,7 +221,7 @@
     "availability": "Open to full-time & freelance work",
     "greeting": "Hi, I’m Yogesh",
     "frontendEngineer": "Frontend Engineer",
-    "summary": "I build dashboards, booking tools and websites. I’ve helped make hotel searches smoother at Tripjack and turned complex reports into usable tables at IndianOil.",
+    "summary": "I build fast, practical web apps with React and Next.js. At Tripjack, I reduced lag when scrolling through hotel search results. At IndianOil, I built tools to filter reports and export the figures teams needed.",
     "blog": "Blog",
     "exploreWork": "Explore work",
     "projectProfile": "Project profile",
@@ -266,6 +275,8 @@
     "whatIWorkWith": "What I work with",
     "workflow": "I use these coding tools to compare fixes, draft tests and spot edge cases. I review the changes and try the flow in the browser.",
     "useLight": "Switch to light mode",
-    "useDark": "Switch to dark mode"
-  }
+    "useDark": "Switch to dark mode",
+    "description": "Yogesh Singh Malik (yogeshsm), a frontend engineer in Delhi. Explore React and Next.js work for Tripjack and IndianOil, plus TradePhal and Kheldhaara."
+  },
+  "handle": "yogeshsm"
 }

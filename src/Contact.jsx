@@ -181,6 +181,9 @@ export default function Contact() {
           )}
         </div>
       </div>
+      {/* <div className="signature wrap">
+        {data.name} · {data.handle}
+      </div> */}
     </footer>
   );
 }

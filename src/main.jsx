@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import "@fontsource-variable/manrope/index.css";
 import {
   ArrowUpRight,
@@ -42,12 +42,16 @@ function Top() {
 }
 function Header() {
   const { isHindi, t, toggle, bilingual } = useLanguage();
+  const [bar, setBar] = useState("");
   const [active, activate] = useState("home");
   useEffect(() => {
     const sections = ["work", "experience", "about", "contact"].map((id) =>
       document.getElementById(id),
     );
     const update = () => {
+      setBar(
+        scrollY >= 100 ? "scrolled compact" : scrollY > 0 ? "scrolled" : "",
+      );
       let current = "home";
       for (const section of sections)
         if (section.getBoundingClientRect().top <= window.innerHeight * 0.28)
@@ -60,12 +64,10 @@ function Header() {
       activate(current);
     };
     update();
-    const observer = new ResizeObserver(update);
-    observer.observe(document.body);
+    document.fonts.ready.then(update);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
-      observer.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
@@ -86,6 +88,7 @@ function Header() {
   }, [open]);
   return (
     <header
+      className={bar}
       onKeyDown={(e) => {
         if (e.key === "Escape" && open) {
           set(false);
@@ -217,8 +220,13 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")).render(
+export const portfolio = (
   <Provider>
     <App />
-  </Provider>,
+  </Provider>
 );
+if (!import.meta.env.SSR) {
+  const root = document.getElementById("root");
+  if (root.hasChildNodes()) hydrateRoot(root, portfolio);
+  else createRoot(root).render(portfolio);
+}

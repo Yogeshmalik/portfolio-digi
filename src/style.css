@@ -280,7 +280,7 @@ small {
 .tint,
 .columns,
 footer {
-  padding: 80px 0;
+  padding: 80px 0 20px;
 }
 .tint .columns,
 footer .columns {
@@ -579,7 +579,12 @@ dialog p {
   .tint,
   .columns,
   footer {
-    padding-block: 54px;
+    padding-block: 40px 20px;
+  }
+  .tint,
+  .columns,
+  footer {
+    padding: 40px 20px;
   }
   .info p {
     min-height: 3.5em;
@@ -824,24 +829,18 @@ body:has(dialog[open], input:focus, textarea:focus) .toTop {
 .company > button[aria-expanded="true"] .toggle svg {
   transform: rotate(180deg);
 }
+.company {
+  overflow-anchor: none;
+}
 .reveal {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    grid-template-rows 0.38s ease-in-out,
-    opacity 0.3s ease-in-out,
-    visibility 0.38s;
+  height: 0;
+  overflow: hidden;
 }
 .reveal.expanded {
-  grid-template-rows: 1fr;
-  opacity: 1;
-  visibility: visible;
+  height: auto;
 }
 .reveal > div {
-  min-height: 0;
-  overflow: hidden;
+  display: flow-root;
 }
 .contribution {
   padding: 0 12px 20px 82px;
@@ -1004,7 +1003,7 @@ a {
     padding-right: 0;
   }
   footer {
-    padding-bottom: 80px;
+    /* padding-bottom: 80px; */
   }
   .hero h1 {
     font-size: clamp(65px, 15vw, 78px);

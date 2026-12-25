@@ -64,7 +64,7 @@ export function mount(canvas, guide, onLoss, onReady) {
     l.position.set(x, y, z);
     scene.add(l);
   }
-  const skin = 0xf5c39f,
+  const skin = 0xedb893,
     hair = 0x191820,
     gold = 0xffb818,
     trim = 0x522687;
@@ -167,8 +167,8 @@ export function mount(canvas, guide, onLoss, onReady) {
     [-0.974, 0.3, 0.42, 0.205],
     [-0.866, 0.51, 0.59, 0.152],
     [-0.696, 0.632, 0.72, 0.09],
-    [-0.4, 0.747, 0.795, 0.048],
-    [-0.1, 0.818, 0.825, 0.03],
+    [-0.4, 0.714, 0.775, 0.048],
+    [-0.1, 0.805, 0.825, 0.03],
     [0.25, 0.842, 0.832, 0.016],
     [0.61, 0.817, 0.802, 0],
     [0.95, 0.63, 0.665, -0.04],
@@ -216,7 +216,10 @@ export function mount(canvas, guide, onLoss, onReady) {
       0.127 * gaussian(x, 0.142) * gaussian(y + 0.209, 0.1) +
       0.077 * gaussian(Math.abs(x) - 0.122, 0.054) * gaussian(y + 0.235, 0.055);
     const cheek =
-      0.017 * gaussian(Math.abs(x) - 0.435, 0.19) * gaussian(y + 0.128, 0.17);
+      0.032 *
+        gaussian(Math.abs(x) - 0.506, 0.162) *
+        gaussian(y + 0.097, 0.103) -
+      0.013 * gaussian(Math.abs(x) - 0.488, 0.192) * gaussian(y + 0.309, 0.12);
     const socket =
       0.021 * gaussian(Math.abs(x) - 0.345, 0.21) * gaussian(y - 0.078, 0.11);
     return [
@@ -314,8 +317,8 @@ export function mount(canvas, guide, onLoss, onReady) {
             z + q * 0.82 * Math.sqrt(1 - f * f),
           ];
         }),
-        0.009 + (k % 3) * 0.005,
-        k % 2 ? 0x302e33 : 0x141419,
+        0.005 + (k % 3) * 0.003,
+        k % 2 ? 0x29282c : 0x18181b,
       );
     }
   }
@@ -323,9 +326,9 @@ export function mount(canvas, guide, onLoss, onReady) {
   wave(
     [
       [0.63, 0.85, 0.36],
-      [0.345, 1.152, 0.43],
-      [-0.127, 1.21, 0.433],
-      [-0.56, 1.051, 0.421],
+      [0.345, 1.119, 0.43],
+      [-0.127, 1.165, 0.433],
+      [-0.56, 1.09, 0.421],
       [-0.83, 0.688, 0.212],
     ],
     0.163,
@@ -335,8 +338,8 @@ export function mount(canvas, guide, onLoss, onReady) {
     [
       [0.54, 0.931, 0.45],
       [0.263, 1.091, 0.595],
-      [-0.133, 0.977, 0.711],
-      [-0.519, 0.885, 0.636],
+      [-0.133, 1.033, 0.711],
+      [-0.519, 0.926, 0.636],
       [-0.785, 0.763, 0.394],
       [-0.864, 0.564, 0.229],
     ],
@@ -359,8 +362,8 @@ export function mount(canvas, guide, onLoss, onReady) {
     [
       [0.3, 0.862, 0.715],
       [0.086, 0.722, 0.846],
-      [-0.197, 0.61, 0.811],
-      [-0.441, 0.655, 0.702],
+      [-0.229, 0.66, 0.813],
+      [-0.558, 0.593, 0.648],
     ],
     0.057,
     0x24232a,
@@ -374,6 +377,28 @@ export function mount(canvas, guide, onLoss, onReady) {
     ],
     0.107,
     hair,
+  );
+  // A short, tapered fringe breaking up the sweep at the temple.
+  lock(
+    [
+      [0.29, 0.925, 0.704],
+      [0.031, 0.811, 0.86],
+      [-0.317, 0.728, 0.808],
+      [-0.637, 0.721, 0.607],
+      [-0.792, 0.571, 0.395],
+    ],
+    0.058,
+    0x1c1b22,
+  );
+  lock(
+    [
+      [-0.09, 0.868, 0.779],
+      [-0.31, 0.772, 0.823],
+      [-0.542, 0.727, 0.695],
+      [-0.667, 0.626, 0.547],
+    ],
+    0.037,
+    0x232329,
   );
   const features = [];
   for (const s of [-1, 1]) {
@@ -443,16 +468,16 @@ export function mount(canvas, guide, onLoss, onReady) {
       0x242022,
     );
   }
-  const mouth = group(head, 0, -0.484, 0.858);
+  const mouth = group(head, 0, -0.486, 0.854);
   function smile(color, w, top, bottom, z) {
-    surface(
+    return surface(
       mouth,
       color,
       (u, v) => {
         const x = 2 * u - 1;
         return [
           w * x,
-          0.061 * x * x + between(top, bottom, v) * (1 - x * x),
+          0.045 * x * x + between(top, bottom, v) * (1 - x * x),
           z - 0.055 * x * x + 0.006 * sin(PI * v),
         ];
       },
@@ -460,9 +485,10 @@ export function mount(canvas, guide, onLoss, onReady) {
       8,
     );
   }
-  smile(0xb76354, 0.327, 0.058, -0.098, 0.003);
-  smile(0x512523, 0.316, 0.043, -0.065, 0.012);
-  smile(0xfff8ec, 0.292, 0.039, -0.046, 0.021);
+  smile(0xa9584f, 0.313, 0.042, -0.071, 0.003);
+  smile(0x6b342f, 0.308, 0.009, -0.012, 0.013);
+  const opening = smile(0x512523, 0.298, 0.032, -0.055, 0.015);
+  const teeth = smile(0xfff8ec, 0.246, 0.023, -0.008, 0.024);
   // Articulated arms. Solve the elbow from two segment lengths and a wrist target.
   const up = V(0, 1, 0);
   const arms = [-1, 1].map((s) => {
@@ -655,8 +681,10 @@ export function mount(canvas, guide, onLoss, onReady) {
       x * glance * 0.102,
       0.02 * sin(1.7 * t),
     );
-    mouth.scale.y = 0.35 + jaw * 1.18;
-    mouth.scale.x = 1.06 - 0.16 * jaw;
+    opening.visible = talking && jaw > 0.31;
+    teeth.visible = talking && jaw > 0.61;
+    mouth.scale.y = talking ? 0.58 + jaw * 0.95 : 0.85;
+    mouth.scale.x = talking ? 1.06 - 0.16 * jaw : 1;
     const blink = Math.min(1, Math.abs(((t + 1.7) % 4.21) - 2.1) * 10);
     for (const { eye, iris, brow, s } of features) {
       eye.scale.y = 0.075 + 0.925 * blink;

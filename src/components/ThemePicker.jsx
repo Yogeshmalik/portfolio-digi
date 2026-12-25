@@ -12,12 +12,12 @@ function readChoice() {
   }
 }
 let choice = readChoice();
-const root = document.documentElement;
-root.dataset.theme = resolveTheme(new Date(), choice);
+const root = globalThis.document?.documentElement;
+if (root) root.dataset.theme = resolveTheme(new Date(), choice);
 
 export default function ThemePicker() {
   const { t } = useLanguage();
-  const [theme, setTheme] = useState(root.dataset.theme);
+  const [theme, setTheme] = useState("light");
   function apply(value) {
     root.dataset.theme = value;
     setTheme(value);

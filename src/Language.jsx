@@ -6,26 +6,27 @@ const files = import.meta.glob(
 );
 const en = files["./resumeData.json"],
   hi = files["./resumeDataHindi.json"];
+export const profile = en || hi;
+export const language = en ? "en" : "hi";
 const bilingual = Boolean(en && hi);
 const Language = createContext(null);
 export const useLanguage = () => useContext(Language);
 export function Provider({ children }) {
-  const [isHindi, set] = useState(() => {
-    if (!bilingual) return Boolean(hi);
-    try {
-      return localStorage.getItem("ysm.lang") === "hi";
-    } catch {
-      return false;
-    }
-  });
+  const [isHindi, set] = useState(!en);
+  useEffect(() => {
+    if (bilingual)
+      try {
+        set(localStorage.getItem("ysm.lang") === "hi");
+      } catch {}
+  }, []);
   const data = isHindi ? hi : en;
   useEffect(() => {
     const lang = isHindi ? "hi" : "en";
     document.documentElement.lang = lang;
     document.title = data.ui.title;
-    try {
-      localStorage.setItem("ysm.lang", lang);
-    } catch {}
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", data.ui.description);
   }, [isHindi, data]);
   return (
     <Language.Provider
@@ -34,7 +35,13 @@ export function Provider({ children }) {
         isHindi,
         bilingual,
         t: (key) => data.ui[key] ?? key,
-        toggle: () => bilingual && set((v) => !v),
+        toggle: () => {
+          if (!bilingual) return;
+          try {
+            localStorage.setItem("ysm.lang", isHindi ? "en" : "hi");
+          } catch {}
+          set(!isHindi);
+        },
       }}
     >
       {children}

@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import {
   ChevronDown,
   BriefcaseBusiness,
   Trophy,
-  Camera,
+  MapPin,
   CodeXml,
   Table2,
   ListFilter,
@@ -29,13 +29,24 @@ import { useLanguage } from "./Language";
 function Company({ company, index }) {
   const [open, set] = useState(index === 0);
   const id = "company-" + index;
+  const panel = useRef(null);
+  function toggle() {
+    const node = panel.current;
+    const height = node.getBoundingClientRect().height;
+    node.getAnimations?.().forEach((animation) => animation.cancel());
+    const target = open ? 0 : node.firstElementChild.offsetHeight;
+    set(!open);
+    if (!node.animate || matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    // Start from the rendered height, including when a click interrupts a transition.
+    node.animate([{ height: height + "px" }, { height: target + "px" }], {
+      duration: Math.min(360, 180 + Math.abs(target - height) * 0.45),
+      easing: "cubic-bezier(.33,0,.18,1)",
+    });
+  }
   return (
     <div className="company">
-      <button
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => set(!open)}
-      >
+      <button aria-expanded={open} aria-controls={id} onClick={toggle}>
         <span className="companyLogo">
           {company.logo ? (
             <img alt="" src={"/" + company.logo} />
@@ -53,6 +64,7 @@ function Company({ company, index }) {
       </button>
       <div
         className={"reveal " + (open ? "expanded" : "")}
+        ref={panel}
         id={id}
         inert={!open}
       >
@@ -138,7 +150,7 @@ export function About() {
       </div>
       <div className="wrap offcourt">
         {data.activities.map(([title, body], i) => {
-          const Icon = [Trophy, Camera][i] || Camera;
+          const Icon = [Trophy, MapPin][i] || MapPin;
           return (
             <div key={title}>
               <h3>
