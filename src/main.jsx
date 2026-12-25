@@ -16,23 +16,47 @@ import ThemePicker from "./components/ThemePicker";
 import { useLanguage, Provider } from "./Language";
 import Contact from "./Contact";
 import { Experience, About } from "./Background";
-import { SiGithub, SiMedium } from "react-icons/si";
+import { SiGithub } from "react-icons/si";
+import { FaMedium } from "react-icons/fa6";
 import Guide from "./Guide";
 
 function Top() {
   const { t } = useLanguage();
-  const [show, set] = useState(false);
+  const [position, setPosition] = useState("");
+  const show = Boolean(position);
   useEffect(() => {
-    const update = () => set(scrollY > 340);
+    const form = document.querySelector("#contact .enquiry");
+    const update = () => {
+      const remaining =
+        document.documentElement.scrollHeight - innerHeight - scrollY;
+      const overForm =
+        innerWidth <= 820 &&
+        remaining > 2 &&
+        form?.getBoundingClientRect().top < innerHeight - 16;
+      setPosition(
+        scrollY <= 340 || overForm
+          ? ""
+          : remaining <= 2
+            ? "visible atEnd"
+            : "visible",
+      );
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    window.addEventListener("resize", update);
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
   return (
     <a
       href="#home"
       aria-label={t("backToTop")}
-      className={"toTop " + (show ? "visible" : "")}
+      className={"toTop " + position}
       tabIndex={show ? 0 : -1}
       aria-hidden={!show}
     >
@@ -187,7 +211,7 @@ function App() {
             <div className="socials">
               {" "}
               <a target="_blank" rel="noopener noreferrer" href={data.blog}>
-                <SiMedium /> {t("blog")}
+                <FaMedium /> {t("blog")}
               </a>
               <a target="_blank" rel="noopener noreferrer" href={data.github}>
                 <SiGithub /> GitHub

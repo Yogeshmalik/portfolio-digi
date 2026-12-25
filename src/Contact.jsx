@@ -2,7 +2,8 @@ import Field from "./components/Field";
 import { validate } from "./lib/validation";
 import React, { useState, useRef } from "react";
 import { Copy, Send, CheckCircle2, Mail } from "lucide-react";
-import { SiGithub, SiInstagram, SiMedium } from "react-icons/si";
+import { SiGithub, SiInstagram } from "react-icons/si";
+import { FaMedium } from "react-icons/fa6";
 import { useLanguage } from "./Language";
 
 export default function Contact() {
@@ -86,7 +87,7 @@ export default function Contact() {
             {[
               ["GitHub", data.github, SiGithub],
               ["Instagram", data.instagram, SiInstagram],
-              [t("blog"), data.blog, SiMedium],
+              [t("blog"), data.blog, FaMedium],
             ].map(([name, url, Icon]) => (
               <a key={name} href={url} target="_blank" rel="noreferrer">
                 <Icon />
@@ -181,9 +182,6 @@ export default function Contact() {
           )}
         </div>
       </div>
-      {/* <div className="signature wrap">
-        {data.name} · {data.handle}
-      </div> */}
     </footer>
   );
 }

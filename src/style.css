@@ -37,7 +37,12 @@ button {
 button,
 a,
 summary {
-  transition: 0.2s;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 a:hover,
 button:hover,
@@ -118,22 +123,11 @@ header {
   justify-content: center;
 }
 .dark {
-  background: var(--ink);
-  color: white;
   height: 42px;
-}
-.primary {
-  background: var(--accent);
-  color: white;
 }
 .outline,
 .choices button {
   border: 1px solid #bccdc7;
-}
-.primary:hover,
-.dark:hover {
-  background: #124741;
-  color: white;
 }
 .outline:hover,
 .choices button:hover,
@@ -280,7 +274,7 @@ small {
 .tint,
 .columns,
 footer {
-  padding: 80px 0 20px;
+  padding: 80px 0;
 }
 .tint .columns,
 footer .columns {
@@ -452,11 +446,7 @@ textarea {
 textarea {
   resize: vertical;
 }
-form .primary {
-  background: #a1ead4;
-  color: var(--ink);
-}
-form [role] {
+form [role]:not(:empty) {
   margin-top: 12px;
 }
 body:has(dialog[open]) {
@@ -492,19 +482,6 @@ dialog h2 {
 }
 dialog p {
   margin-bottom: 22px;
-}
-.demo {
-  padding: 18px;
-  border-radius: 14px;
-  background: #e5f3ec;
-  margin-bottom: 18px;
-}
-.demo label {
-  margin-top: 12px;
-}
-.demo p {
-  font-size: 13px;
-  margin-bottom: 0;
 }
 @media (max-width: 1000px) {
   .choices button {
@@ -579,12 +556,7 @@ dialog p {
   .tint,
   .columns,
   footer {
-    padding-block: 40px 20px;
-  }
-  .tint,
-  .columns,
-  footer {
-    padding: 40px 20px;
+    padding-block: 54px;
   }
   .info p {
     min-height: 3.5em;
@@ -716,10 +688,6 @@ nav a:hover,
   opacity: 1;
   transform: none;
   pointer-events: auto;
-}
-.toTop:hover {
-  color: white;
-  background: var(--accent);
 }
 body:has(dialog[open], input:focus, textarea:focus) .toTop {
   visibility: hidden;
@@ -921,9 +889,6 @@ footer .row a {
   margin-bottom: 20px;
   color: #91edd1;
 }
-.receipt button:hover {
-  color: var(--ink);
-}
 dialog[open],
 .show,
 .card:nth-child(n + 4),
@@ -1002,9 +967,7 @@ a {
   footer .wrap {
     padding-right: 0;
   }
-  footer {
-    /* padding-bottom: 80px; */
-  }
+
   .hero h1 {
     font-size: clamp(65px, 15vw, 78px);
   }
@@ -1043,7 +1006,6 @@ a {
   }
 }
 @media (max-width: 820px) {
-  footer .enquiry,
   .company > button {
     padding-right: max(0px, calc(54px - 5vw));
   }
@@ -1091,9 +1053,6 @@ nav a[aria-current],
 nav a[aria-current]::after {
   transform: scaleX(1);
 }
-.dark[aria-current] {
-  background: var(--accent);
-}
 .socials {
   display: flex;
   gap: 24px;
@@ -1121,7 +1080,7 @@ nav a[aria-current]::after {
   font-size: 14px;
 }
 .techlist svg {
-  color: #08786e;
+  color: var(--accent);
 }
 .offcourt h3 svg {
   margin-top: 3px;
@@ -1157,7 +1116,7 @@ nav a[aria-current]::after {
   position: absolute;
   inset: 7% 15%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at 45% 42%, #def8e9, #8cd9c4);
+
   z-index: -2;
 }
 .stage .art,
@@ -1238,7 +1197,7 @@ nav a[aria-current]::after {
     sans-serif;
 }
 .language:hover {
-  background: #e0f4ed;
+  background: var(--wash);
 }
 :lang(hi) {
   font-family: "Manrope Variable", "Noto Sans Devanagari Variable", sans-serif;

@@ -19,7 +19,14 @@ export default function ThemePicker() {
   const { t } = useLanguage();
   const [theme, setTheme] = useState("light");
   function apply(value) {
-    root.dataset.theme = value;
+    // Switch contrasting foregrounds and fills in the same paint.
+    if (root.dataset.theme !== value) {
+      root.classList.add("switching-theme");
+      root.dataset.theme = value;
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => root.classList.remove("switching-theme")),
+      );
+    }
     setTheme(value);
   }
   useEffect(() => {

@@ -154,3 +154,14 @@ test("each available language supplies the UI keys used in React", () => {
     }
   }
 });
+
+test("TradePhal offers the three live calculators in each available language", () => {
+  for (const locale of [en, hi].filter(Boolean)) {
+    const project = locale.projects.find((item) => item.title === "TradePhal");
+    assert.deepEqual(
+      project.tools.map(({ path }) => new URL(path, project.url).pathname),
+      ["/calculator", "/target-profit", "/maximum-buy-price"],
+    );
+    assert.ok(project.tools.every(({ label, question }) => label && question));
+  }
+});

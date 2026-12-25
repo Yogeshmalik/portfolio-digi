@@ -27,7 +27,7 @@ Open the address printed by Vite. No keys are needed. Run `npm test` for content
 
 - Edit `src/resumeData.json` and `src/resumeDataHindi.json`. Each contains a full profile, interface labels and transcripts. Delete either file for a single language. Leave at least one. The switch only appears when both files exist.
 - Update metadata and the fallback email in `index.html`. Replace the images, PDFs and recordings in `public/`. English audio starts at `0.mp3`, Hindi at `hi0.mp3`. Each matching digit in `src/envelope.json` or `src/hiLevels.json` represents 50 ms of speech amplitude.
-- Shared fields, project cards, orbit and theme controls live in `src/components/`. The first three projects are featured. Customise the artwork and sale example in `Projects.jsx`.
+- Shared fields, project cards, orbit and theme controls live in `src/components/`. The first three projects are featured. Customise the artwork in `Projects.jsx`. To link directly to live features, add an optional `tools` array to a project in each language file. Each entry takes a relative `path`, a `label` and a short `question`.
 - Drag the model horizontally or use Left, Right and Home. The model in `src/scene.js` loads separately. Replace the two WebP first frames in `src/` when changing the model. These also appear when WebGL is unavailable.
 - The sun or moon toggles the theme immediately. Light mode starts at 7 am and dark mode starts at 7 pm local time. A manual choice survives reloads until the next change.
 - Adjust the palette in `src/theme.css`. Reduced motion pauses the orbit and character.

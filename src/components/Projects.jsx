@@ -9,31 +9,25 @@ import {
   Monitor,
 } from "lucide-react";
 import { useLanguage } from "../Language";
-function Demo() {
+function CalculatorLinks({ project }) {
   const { t } = useLanguage();
-  const [price, set] = useState(120);
   return (
-    <div className="demo">
-      <small>{t("tryASale")}</small>
-      <label>
-        {t("sellPricePerShare")} · ₹{price}
-        <input
-          type="range"
-          min="75"
-          max="150"
-          value={price}
-          onChange={(e) => set(Number(e.target.value))}
-        />
-      </label>
-      <output>
-        {price === 100
-          ? t("breakEven")
-          : price < 100
-            ? t("grossLoss")
-            : t("grossProfit")}{" "}
-        · ₹{Math.abs(price - 100) * 10}
-      </output>
-      <p>{t("demoDisclaimer")}</p>
+    <div role="group" className="calculators" aria-label={t("liveTools")}>
+      {project.tools.map(({ path, label, question }, index) => (
+        <a
+          key={path}
+          href={new URL(path, project.url).href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <div>
+            <strong>{label}</strong>
+            <div>{question}</div>
+          </div>
+          <ArrowUpRight aria-hidden="true" />
+        </a>
+      ))}
     </div>
   );
 }
@@ -67,20 +61,23 @@ function Case({ project: p, close }) {
         <h2 id="case">{p.title}</h2>
         {p.image && <img src={"/" + p.image} alt={p.title + t("interface")} />}
         <p>{p.detail}</p>
-        {p.title === "TradePhal" && <Demo />}
-        <a
-          className="primary"
-          target="_blank"
-          rel="noreferrer"
-          href={p.url.startsWith("https") ? p.url : data.github + "/" + p.url}
-        >
-          {!p.url.startsWith("https")
-            ? t("viewCode")
-            : p.title === "Novathes"
-              ? t("visitKolsetu")
-              : t("openWebsite")}
-          <ArrowUpRight />
-        </a>
+        {p.tools?.length ? (
+          <CalculatorLinks project={p} />
+        ) : (
+          <a
+            className="primary"
+            target="_blank"
+            rel="noreferrer"
+            href={p.url.startsWith("https") ? p.url : data.github + "/" + p.url}
+          >
+            {!p.url.startsWith("https")
+              ? t("viewCode")
+              : p.title === "Novathes"
+                ? t("visitKolsetu")
+                : t("openWebsite")}
+            <ArrowUpRight />
+          </a>
+        )}
       </article>
     </dialog>
   );
@@ -111,9 +108,9 @@ export default function Projects() {
                 <div className={"visual v" + i}>
                   {p.image ? (
                     <img src={"/" + p.image} loading="lazy" alt="" />
-                  ) : i === 2 ? (
+                  ) : p.title === "TradePhal" ? (
                     <div className="trade">
-                      <b>TradePhal</b>
+                      <b>{p.title}</b>
                       <svg viewBox="0 0 300 85" aria-hidden="true">
                         <path
                           d="M0 77L26 60L50 65L80 41L104 56L134 35L146 45L183 14L205 32L234 22L252 31L300 3V85H0"
