@@ -75,41 +75,33 @@ export function mount(canvas, guide, onLoss, onReady) {
   const fabric = document.createElement("canvas");
   fabric.width = 2048;
   fabric.height = 768;
-  const ink = fabric.getContext("2d"),
-    purple = "#51258a";
-  ink.fillStyle = "#ffb818";
-  ink.fillRect(0, 0, 2048, 768);
-  for (const x of [512, 1536]) {
-    ink.fillStyle = "white";
-    ink.fillRect(x - 60, 0, 120, 768);
-    ink.fillStyle = purple;
-    ink.fillRect(x - 49, 0, 98, 768);
-  }
-  ink.fillStyle = purple;
-  ink.fillRect(0, 690, 2048, 78);
-  ink.fillStyle = "white";
-  ink.fillRect(0, 709, 2048, 10);
-  ink.textAlign = "center";
-  ink.lineJoin = "round";
-  function print(label, x, y, font, width) {
-    ink.font = font;
-    ink.lineWidth = 13;
-    ink.strokeStyle = "white";
-    ink.strokeText(label, x, y, width);
-    ink.fillStyle = purple;
-    ink.fillText(label, x, y, width);
-  }
-  print("LAKERS", 1024, 338, "italic 900 136px Georgia, serif", 520);
-  print("8", 1024, 614, "bold 326px sans-serif", 194);
-  ink.save();
-  ink.translate(815, 165);
-  ink.fill(
-    new Path2D("M20 0 Q-18 42 18 48 Q30 49 46 41 L119 7 L37 28 Q9 32 20 0Z"),
-  );
-  ink.restore();
-  for (const x of [0, 2048]) {
-    print("YOGESH", x, 257, "bold 112px sans-serif", 470);
-    print("8", x, 615, "bold 424px sans-serif", 230);
+  function drawShirt(dark) {
+    const ink = fabric.getContext("2d"),
+      purple = dark ? "#50238a" : "#ffc536";
+    ink.fillStyle = dark ? "#ffb818" : "#58249a";
+    ink.fillRect(0, 0, 2048, 768);
+    ink.textAlign = "center";
+    ink.lineJoin = "round";
+    function print(label, x, y, font, width) {
+      ink.font = font;
+      ink.lineWidth = 5;
+      ink.strokeStyle = "white";
+      ink.strokeText(label, x, y, width);
+      ink.fillStyle = purple;
+      ink.fillText(label, x, y, width);
+    }
+    print("LAKERS", 1024, 338, "italic 900 136px Georgia, serif", 520);
+    print("8", 1024, 614, "bold 326px sans-serif", 194);
+    ink.save();
+    ink.translate(815, 165);
+    ink.fill(
+      new Path2D("M20 0 Q-18 42 18 48 Q30 49 46 41 L119 7 L37 28 Q9 32 20 0Z"),
+    );
+    ink.restore();
+    for (const x of [0, 2048]) {
+      print("YOGESH", x, 338, "bold 110px sans-serif", 470);
+      print("8", x, 635, "bold 365px sans-serif", 230);
+    }
   }
   const jersey = new T.CanvasTexture(fabric);
   jersey.colorSpace = T.SRGBColorSpace;
@@ -135,23 +127,48 @@ export function mount(canvas, guide, onLoss, onReady) {
     side: T.DoubleSide,
   });
   oval(body, skin, 0, -0.26, 0, 0.415, 0.58, 0.4);
-  for (const [y, r, c] of [
-    [-0.49, 0.113, trim],
-    [-0.545, 0.113, 0xfffaf2],
-    [-0.59, 0.119, trim],
-  ]) {
-    const collar = mesh(body, new T.TorusGeometry(0.53, r, 12, 64), c, 0, y, 0);
-    collar.rotation.x = PI / 2 - 0.18;
-    collar.scale.y = 0.85;
+  // Folded hood. Leave clear space below its back edge for the lettering.
+  oval(body, gold, 0, -0.54, -0.43, 0.91, 0.43, 0.49);
+  for (const side of [-1, 1]) {
+    oval(body, gold, 0.46 * side, -0.54, 0.25, 0.535, 0.207, 0.394).rotation.z =
+      side * 0.4;
+    line(
+      body,
+      gold,
+      0.065,
+      [side * 0.03, -0.742, 0.595],
+      [side * 0.48, -0.555, 0.617],
+      [side * 0.84, -0.39, 0.24],
+      [side * 0.75, -0.23, -0.45],
+      [side * 0.37, -0.215, -0.75],
+      [0, -0.265, -0.837],
+    );
+    line(
+      body,
+      0xfff4da,
+      0.014,
+      [side * 0.14, -0.735, 0.63],
+      [side * 0.212, -0.842, 0.693],
+      [side * 0.195, -0.974, 0.69],
+    );
+  }
+  head.scale.x = 0.88;
+  function applyTheme() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    drawShirt(dark);
+    jersey.needsUpdate = true;
+    materials.get(gold).color.setHex(dark ? gold : 0x58249a);
+    materials.get(trim).color.setHex(dark ? gold : 0x58249a);
+    dirty = true;
   }
   // Sections of a continuous head, from the chin up to the crown.
   const levels = [
     [-1.025, 0, 0, 0.22],
     [-0.974, 0.3, 0.42, 0.205],
-    [-0.866, 0.53, 0.59, 0.152],
-    [-0.696, 0.68, 0.72, 0.09],
-    [-0.4, 0.802, 0.795, 0.048],
-    [-0.1, 0.86, 0.825, 0.03],
+    [-0.866, 0.51, 0.59, 0.152],
+    [-0.696, 0.632, 0.72, 0.09],
+    [-0.4, 0.747, 0.795, 0.048],
+    [-0.1, 0.818, 0.825, 0.03],
     [0.25, 0.842, 0.832, 0.016],
     [0.61, 0.817, 0.802, 0],
     [0.95, 0.63, 0.665, -0.04],
@@ -199,7 +216,7 @@ export function mount(canvas, guide, onLoss, onReady) {
       0.127 * gaussian(x, 0.142) * gaussian(y + 0.209, 0.1) +
       0.077 * gaussian(Math.abs(x) - 0.122, 0.054) * gaussian(y + 0.235, 0.055);
     const cheek =
-      0.034 * gaussian(Math.abs(x) - 0.435, 0.19) * gaussian(y + 0.128, 0.17);
+      0.017 * gaussian(Math.abs(x) - 0.435, 0.19) * gaussian(y + 0.128, 0.17);
     const socket =
       0.021 * gaussian(Math.abs(x) - 0.345, 0.21) * gaussian(y - 0.078, 0.11);
     return [
@@ -219,22 +236,23 @@ export function mount(canvas, guide, onLoss, onReady) {
       const a = (u - 0.5) * 2 * PI,
         t = Math.abs(a),
         y = 1.23 - 2.255 * v;
+      // Feather the beard from the chin into the cheek and sideburn.
       const edge =
-        -0.712 +
-        0.128 * Math.exp(-((t / 0.138) ** 2)) +
-        0.18 * Math.exp(-(((t - 0.525) / 0.115) ** 2)) +
-        0.275 * smooth((t - 0.28) / 0.76) +
-        0.61 * smooth((t - 1.02) / 0.4);
-      const grain = sin(179 * a + sin(y * 33)) * cos(72 * y + 32 * a);
+        -0.653 +
+        0.081 * Math.exp(-((t / 0.14) ** 2)) +
+        0.134 * Math.exp(-(((t - 0.53) / 0.119) ** 2)) +
+        0.312 * smooth((t - 0.47) / 0.77) +
+        0.56 * smooth((t - 1.1) / 0.39);
+      const grain = sin(151 * a + sin(y * 29)) * cos(78 * y + 33 * a);
       const density =
-        smooth((edge - y + 0.014 * grain + 0.044) / 0.137) *
-        (1 - smooth((t - 1.36) / 0.27));
+        smooth((edge - y + 0.012 * grain + 0.033) / 0.104) *
+        (1 - smooth((t - 1.33) / 0.28));
+      const taper =
+        0.995 -
+        0.48 * smooth((t - 0.63) / 0.51) * (1 - smooth((-0.36 - y) / 0.38));
       const tone = complexion
         .clone()
-        .lerp(
-          stubble,
-          density * (0.87 + 0.13 * smooth((-0.36 - y) / 0.36) + 0.014 * grain),
-        );
+        .lerp(stubble, Math.min(1, density * (taper + 0.015 * grain)));
       colors.push(tone.r, tone.g, tone.b);
       return face(a, y);
     },
@@ -251,10 +269,10 @@ export function mount(canvas, guide, onLoss, onReady) {
   surface(head, hair, (u, v) => {
     const a = (u - 0.5) * 2 * PI;
     const low =
-      0.682 +
-      0.073 * sin(2 * a) -
-      0.54 * smooth((Math.abs(a) - 0.74) / 0.62) -
-      0.735 * smooth((Math.abs(a) - 1.36) / 1.18);
+      0.699 +
+      0.079 * sin(2 * a) -
+      0.53 * smooth((Math.abs(a) - 0.835) / 0.392) -
+      0.59 * smooth((Math.abs(a) - 1.36) / 1.18);
     const y = between(low, 1.23, v);
     const p = face(a, y, 0.032 + 0.042 * sin(PI * v));
     p[1] += 0.06 * v;
@@ -301,107 +319,74 @@ export function mount(canvas, guide, onLoss, onReady) {
       );
     }
   }
+  // A low part and asymmetric sweep across the forehead.
   wave(
     [
-      [0.63, 0.88, 0.27],
-      [0.38, 1.13, 0.38],
-      [-0.12, 1.19, 0.4],
-      [-0.56, 1.05, 0.36],
-      [-0.85, 0.68, 0.22],
+      [0.63, 0.85, 0.36],
+      [0.345, 1.152, 0.43],
+      [-0.127, 1.21, 0.433],
+      [-0.56, 1.051, 0.421],
+      [-0.83, 0.688, 0.212],
     ],
-    0.187,
+    0.163,
     hair,
   );
   wave(
     [
-      [0.55, 0.9, 0.41],
-      [0.29, 1.08, 0.59],
-      [-0.07, 1.02, 0.66],
-      [-0.52, 0.98, 0.57],
-      [-0.82, 0.77, 0.39],
-      [-0.84, 0.48, 0.24],
+      [0.54, 0.931, 0.45],
+      [0.263, 1.091, 0.595],
+      [-0.133, 0.977, 0.711],
+      [-0.519, 0.885, 0.636],
+      [-0.785, 0.763, 0.394],
+      [-0.864, 0.564, 0.229],
     ],
-    0.161,
-    0x23232a,
+    0.154,
+    0x202029,
   );
   wave(
     [
-      [0.47, 0.98, 0.49],
-      [0.28, 0.93, 0.71],
-      [-0.09, 0.82, 0.801],
-      [-0.45, 0.754, 0.715],
-      [-0.705, 0.64, 0.52],
-      [-0.87, 0.72, 0.32],
+      [0.492, 0.964, 0.526],
+      [0.289, 0.9, 0.727],
+      [-0.067, 0.78, 0.816],
+      [-0.475, 0.719, 0.726],
+      [-0.742, 0.643, 0.485],
+      [-0.857, 0.738, 0.263],
     ],
-    0.135,
-    hair,
-  );
-  wave(
-    [
-      [0.41, 0.99, 0.49],
-      [0.16, 0.824, 0.795],
-      [-0.125, 0.717, 0.83],
-      [-0.44, 0.67, 0.742],
-      [-0.76, 0.538, 0.455],
-    ],
-    0.111,
-    0x201e25,
-  );
-  wave(
-    [
-      [0.34, 1.03, 0.43],
-      [0.558, 0.977, 0.542],
-      [0.727, 0.77, 0.48],
-      [0.839, 0.494, 0.185],
-      [0.81, 0.22, 0.091],
-    ],
-    0.122,
+    0.115,
     hair,
   );
   lock(
     [
-      [0.23, 0.83, 0.76],
-      [0.11, 0.686, 0.832],
-      [-0.087, 0.554, 0.85],
-      [-0.22, 0.58, 0.803],
+      [0.3, 0.862, 0.715],
+      [0.086, 0.722, 0.846],
+      [-0.197, 0.61, 0.811],
+      [-0.441, 0.655, 0.702],
     ],
-    0.039,
+    0.057,
+    0x24232a,
+  );
+  wave(
+    [
+      [0.389, 1.021, 0.473],
+      [0.597, 0.923, 0.511],
+      [0.738, 0.763, 0.414],
+      [0.837, 0.481, 0.147],
+    ],
+    0.107,
     hair,
-  );
-  wave(
-    [
-      [0.38, 0.946, 0.49],
-      [0.16, 1.19, 0.384],
-      [-0.14, 1.292, 0.308],
-      [-0.48, 1.134, 0.24],
-      [-0.746, 0.851, 0.034],
-    ],
-    0.101,
-    0x1c1d24,
-  );
-  wave(
-    [
-      [-0.071, 1.03, 0.67],
-      [-0.346, 0.867, 0.78],
-      [-0.577, 0.8, 0.655],
-      [-0.793, 0.69, 0.444],
-      [-0.904, 0.775, 0.216],
-    ],
-    0.092,
-    0x202028,
   );
   const features = [];
   for (const s of [-1, 1]) {
-    oval(head, skin, 0.844 * s, -0.072, 0.004, 0.133, 0.228, 0.107);
-    oval(head, 0xbc7252, 0.865 * s, -0.048, 0.09, 0.068, 0.141, 0.031);
+    oval(head, skin, 0.808 * s, -0.072, 0.004, 0.133, 0.228, 0.107);
+    oval(head, 0xbc7252, 0.833 * s, -0.048, 0.09, 0.068, 0.141, 0.031);
     const eye = group(head, 0.335 * s, 0.074, 0.774);
     eye.rotation.y = s * 0.405;
     // Almond lids hug the eye socket and blink with the iris.
     function lid(x, top) {
       const h = 1 - x * x;
       return [
-        0.195 * x,
-        0.009 * s * x + (top ? 0.072 : -0.053) * h,
+        0.181 * x,
+        0.003 * s * x + (top ? 0.077 : -0.061) * h,
         0.009 + 0.027 * h,
       ];
     }
@@ -431,8 +416,8 @@ export function mount(canvas, guide, onLoss, onReady) {
       ...[-1, -0.6, 0, 0.6, 1].map((x) => lid(x, false)),
     );
     const iris = group(eye, -s * 0.012, 0.008, 0.044);
-    oval(iris, 0x422619, 0, 0, 0, 0.068, 0.06, 0.009);
-    oval(iris, 0x171416, 0, 0, 0.009, 0.045, 0.046, 0.008);
+    oval(iris, 0x422619, 0, 0, 0, 0.076, 0.069, 0.009);
+    oval(iris, 0x171416, 0, 0, 0.009, 0.051, 0.05, 0.008);
     oval(iris, 0xffffff, -0.02, 0.023, 0.015, 0.013, 0.013, 0.004);
     const brow = group(head, 0.335 * s, 0.25, 0.741);
     line(
@@ -451,11 +436,11 @@ export function mount(canvas, guide, onLoss, onReady) {
         [-0.077 * s, -0.4, 0.877],
         [0.066 * s, -0.38, 0.908],
         [0.248 * s, -0.423, 0.819],
-        [0.342 * s, -0.506, 0.779],
-        [0.41 * s, -0.652, 0.672],
+        [0.342 * s, -0.48, 0.765],
+        [0.396 * s, -0.589, 0.691],
       ],
-      0.052,
-      0x282122,
+      0.047,
+      0x242022,
     );
   }
   const mouth = group(head, 0, -0.484, 0.858);
@@ -467,7 +452,7 @@ export function mount(canvas, guide, onLoss, onReady) {
         const x = 2 * u - 1;
         return [
           w * x,
-          0.044 * x * x + between(top, bottom, v) * (1 - x * x),
+          0.061 * x * x + between(top, bottom, v) * (1 - x * x),
           z - 0.055 * x * x + 0.006 * sin(PI * v),
         ];
       },
@@ -477,7 +462,7 @@ export function mount(canvas, guide, onLoss, onReady) {
   }
   smile(0xb76354, 0.327, 0.058, -0.098, 0.003);
   smile(0x512523, 0.316, 0.043, -0.065, 0.012);
-  smile(0xfff8ec, 0.286, 0.036, -0.031, 0.021);
+  smile(0xfff8ec, 0.292, 0.039, -0.046, 0.021);
   // Articulated arms. Solve the elbow from two segment lengths and a wrist target.
   const up = V(0, 1, 0);
   const arms = [-1, 1].map((s) => {
@@ -689,11 +674,8 @@ export function mount(canvas, guide, onLoss, onReady) {
     elapsed = 0,
     dirty = true;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  function rotate(dx, dy) {
-    const delta = new T.Quaternion().setFromEuler(
-      new T.Euler(dy * 0.012, dx * 0.012, 0),
-    );
-    rig.quaternion.premultiply(delta).normalize();
+  function rotate(dx) {
+    rig.rotation.y = (rig.rotation.y + dx * 0.012) % (2 * PI);
     dirty = true;
   }
   const reset = () => {
@@ -711,24 +693,28 @@ export function mount(canvas, guide, onLoss, onReady) {
       dy = e.clientY - drag[1];
     if (!skipClick && Math.hypot(dx, dy) < 4) return;
     skipClick = true;
-    rotate(dx, dy);
+    rotate(dx);
     drag = [e.clientX, e.clientY];
   }
   function key(e) {
     const delta = {
-      ArrowLeft: [-15, 0],
-      ArrowRight: [15, 0],
-      ArrowDown: [0, 15],
-      ArrowUp: [0, -15],
+      ArrowLeft: -15,
+      ArrowRight: 15,
     }[e.key];
-    if (delta) {
+    if (typeof delta === "number") {
       e.preventDefault();
-      rotate(...delta);
+      rotate(delta);
     } else if (e.key === "Home") {
       e.preventDefault();
       reset();
     }
   }
+  applyTheme();
+  const themeObserver = new MutationObserver(applyTheme);
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
   let firstFrame = true;
   function paint(now) {
     frame = requestAnimationFrame(paint);
@@ -782,6 +768,7 @@ export function mount(canvas, guide, onLoss, onReady) {
     dispose() {
       cancelAnimationFrame(frame);
       resize.disconnect();
+      themeObserver.disconnect();
       io.disconnect();
       for (const [k, v] of Object.entries(events))
         canvas.removeEventListener(k, v);

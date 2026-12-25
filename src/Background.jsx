@@ -73,17 +73,12 @@ export function Experience() {
   return (
     <section className="wrap columns" id="experience">
       <div>
-        <small>{t("Experience", "अनुभव")}</small>
+        <small>{t("experience")}</small>
         <h2>
-          {t("Teams I’ve worked with", "जिनके साथ मैंने काम किया")}
+          {t("experienceHeading")}
           <span>.</span>
         </h2>
-        <p>
-          {t(
-            "Open a team to see the projects I worked on and the parts I built.",
-            "किसी कंपनी पर टैप करके उसके प्रोजेक्ट और उनमें मेरी भूमिका देखें।",
-          )}
-        </p>
+        <p>{t("experienceHelp")}</p>
       </div>
       <div>
         {data.experience.map((company, i) => (
@@ -111,9 +106,9 @@ export function About() {
             loading="lazy"
             alt={data.name}
           />
-          <small>{t("New Delhi, India", "नई दिल्ली, भारत")}</small>
+          <small>{t("newDelhiIndia")}</small>
           <h2>
-            {t("About me", "मेरे बारे में")}
+            {t("aboutMe")}
             <span>.</span>
           </h2>
           {data.about.map((text) => (
@@ -121,7 +116,7 @@ export function About() {
           ))}
         </div>
         <div>
-          <h3>{t("What I work with", "मेरे टूल और स्किल्स")}</h3>
+          <h3>{t("whatIWorkWith")}</h3>
           {data.skills.map(([title, list], i) => (
             <div key={title} className="skill">
               <h4>{title}</h4>
@@ -138,17 +133,12 @@ export function About() {
               </ul>
             </div>
           ))}
-          <p className="workflow">
-            {t(
-              "I use these coding tools to compare fixes, draft tests and spot edge cases. I review the changes and try the flow in the browser.",
-              "इन टूल्स से मैं अलग-अलग हल की तुलना करता हूँ, टेस्ट लिखता हूँ और उन स्थितियों की जाँच करता हूँ जो आसानी से छूट सकती हैं। हर बदलाव खुद पढ़कर ब्राउज़र में आज़माता हूँ।",
-            )}
-          </p>
+          <p className="workflow">{t("workflow")}</p>
         </div>
       </div>
       <div className="wrap offcourt">
         {data.activities.map(([title, body], i) => {
-          const Icon = [Trophy, Camera][i];
+          const Icon = [Trophy, Camera][i] || Camera;
           return (
             <div key={title}>
               <h3>

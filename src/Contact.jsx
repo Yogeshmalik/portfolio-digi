@@ -1,3 +1,5 @@
+import Field from "./components/Field";
+import { validate } from "./lib/validation";
 import React, { useState, useRef } from "react";
 import { Copy, Send, CheckCircle2, Mail } from "lucide-react";
 import { SiGithub, SiInstagram, SiMedium } from "react-icons/si";
@@ -7,18 +9,20 @@ export default function Contact() {
   const { t, data } = useLanguage();
   const [status, set] = useState(""),
     [copy, label] = useState("copy");
+  const [errors, setErrors] = useState({});
+  const errorFor = (name) => errors[name] && t(errors[name]);
   const sending = useRef(false);
   async function submit(e) {
     e.preventDefault();
     if (sending.current) return;
     const form = e.currentTarget;
-    if (!form.elements.email.validity.valid) {
-      set("email");
-      return;
-    }
     const values = new FormData(form);
-    if (!values.get("name").trim() || !values.get("message").trim()) {
-      set("invalid");
+    const problems = validate(values);
+    setErrors(problems);
+    const first = Object.keys(problems)[0];
+    if (first) {
+      set("");
+      form.elements.namedItem(first).focus();
       return;
     }
     if (import.meta.env.DEV) {
@@ -52,14 +56,9 @@ export default function Contact() {
     <footer id="contact">
       <div className="wrap columns">
         <div>
-          <small>{t("Contact", "संपर्क")}</small>
-          <h2>{t("Let’s talk.", "बात करते हैं।")}</h2>
-          <p>
-            {t(
-              "Hiring for your team or looking for help with a project? Tell me what you’re building and where you need a hand.",
-              "टीम के लिए किसी की तलाश है या प्रोजेक्ट में मदद चाहिए? बताइए आप क्या बना रहे हैं और मैं कहाँ मदद कर सकता हूँ।",
-            )}
-          </p>
+          <small>{t("contact")}</small>
+          <h2>{t("contactAction")}</h2>
+          <p>{t("contactPrompt")}</p>
           <div className="mail">
             <Mail />
             {data.email}
@@ -78,19 +77,16 @@ export default function Contact() {
           >
             <Copy />
             {copy === "copy"
-              ? t("Copy email", "ईमेल कॉपी करें")
+              ? t("copyEmail")
               : copy === "copied"
-                ? t("Copied!", "कॉपी हो गया")
-                : t(
-                    "Select the email above to copy",
-                    "ऊपर वाला ईमेल चुनकर कॉपी करें",
-                  )}
+                ? t("copied")
+                : t("manualCopy")}
           </button>
           <div className="row">
             {[
               ["GitHub", data.github, SiGithub],
               ["Instagram", data.instagram, SiInstagram],
-              [t("Blog", "ब्लॉग"), data.blog, SiMedium],
+              [t("blog"), data.blog, SiMedium],
             ].map(([name, url, Icon]) => (
               <a key={name} href={url} target="_blank" rel="noreferrer">
                 <Icon />
@@ -108,15 +104,10 @@ export default function Contact() {
               tabIndex={-1}
             >
               <CheckCircle2 />
-              <h3>{t("Thanks for reaching out.", "संपर्क करने के लिए धन्यवाद।")}</h3>
-              <p>
-                {t(
-                  "Your message was submitted. I’ll reply to the email you provided.",
-                  "आपका संदेश भेज दिया गया है। मैं आपके दिए हुए ईमेल पर जवाब दूँगा।",
-                )}
-              </p>
+              <h3>{t("thanksForReachingOut")}</h3>
+              <p>{t("confirmation")}</p>
               <button className="outline" onClick={() => set("")}>
-                {t("Send another message", "एक और संदेश भेजें")}
+                {t("sendAnotherMessage")}
               </button>
             </div>
           ) : (
@@ -126,63 +117,63 @@ export default function Contact() {
               method="post"
               action="/"
               onSubmit={submit}
-              aria-label={t("Contact Yogesh", "योगेश से संपर्क करें")}
+              onInput={(event) => {
+                const field = event.target.name;
+                if (errors[field]) {
+                  const next = validate(new FormData(event.currentTarget));
+                  setErrors({ ...errors, [field]: next[field] });
+                }
+              }}
+              aria-label={t("contactYogesh")}
             >
               <input type="hidden" name="form-name" value="enquiry" />
               <label hidden>
-                {t("Leave blank", "खाली छोड़ें")}
+                {t("leaveBlank")}
                 <input name="extra" tabIndex={-1} autoComplete="off" />
               </label>
               <fieldset disabled={status === "sending"}>
-                <label>
-                  {t("Name", "नाम")}
-                  <input
-                    name="name"
-                    required
-                    maxLength="90"
-                    autoComplete="name"
-                  />
-                </label>
-                <label>
-                  {t("Email", "ईमेल")}
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    maxLength="254"
-                    autoComplete="email"
-                  />
-                </label>
-                <label>
-                  {t("Message", "संदेश")}
-                  <textarea name="message" rows="4" required maxLength="3000" />
-                </label>
+                <Field
+                  name="name"
+                  label={t("name")}
+                  error={errorFor("name")}
+                  autoComplete="name"
+                  maxLength={90}
+                />
+                <Field
+                  name="email"
+                  label={t("email")}
+                  error={errorFor("email")}
+                  autoComplete="email"
+                  type="email"
+                  maxLength={254}
+                />
+                <Field
+                  name="phone"
+                  label={t("phoneWhatsappOptional")}
+                  error={errorFor("phone")}
+                  autoComplete="tel"
+                  type="tel"
+                  required={false}
+                  maxLength={26}
+                />
+                <Field
+                  name="message"
+                  label={t("message")}
+                  error={errorFor("message")}
+                  multiline
+                  rows={4}
+                  maxLength={3000}
+                />
                 <button type="submit" className="primary">
-                  {status === "sending"
-                    ? t("Sending…", "भेज रहे हैं…")
-                    : t("Send message", "संदेश भेजें")}{" "}
+                  {status === "sending" ? t("sending") : t("sendMessage")}{" "}
                   <Send />
                 </button>
               </fieldset>
               <div role="status">
                 {
                   {
-                    preview: t(
-                      "Local preview only. Messages can be sent on the deployed site.",
-                      "यह लोकल प्रीव्यू है। संदेश लाइव वेबसाइट से ही भेजा जा सकता है।",
-                    ),
-                    error: t(
-                      "Could not confirm submission. Your message is still here. Please try again or use the email shown.",
-                      "संदेश भेजे जाने की पुष्टि नहीं हुई। आपका लिखा संदेश यहीं है। दोबारा कोशिश करें या दिए गए पते पर ईमेल करें।",
-                    ),
-                    email: t(
-                      "Enter a valid email address.",
-                      "सही ईमेल पता लिखें।",
-                    ),
-                    invalid: t(
-                      "Please enter your name and message.",
-                      "कृपया नाम और संदेश लिखें।",
-                    ),
+                    preview: t("localPreview"),
+                    error: t("submissionError"),
                   }[status]
                 }
               </div>

@@ -663,7 +663,7 @@ dialog p {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *:not(.orbit span) {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
@@ -1160,70 +1160,6 @@ nav a[aria-current]::after {
   border-radius: 50%;
   background: radial-gradient(ellipse at 45% 42%, #def8e9, #8cd9c4);
   z-index: -2;
-}
-.orbit {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-}
-.orbit::before,
-.orbit::after {
-  content: "";
-  position: absolute;
-  inset: 22% 2%;
-  transform: rotate(-16deg);
-  border: 1px solid #7baca893;
-  border-radius: 50%;
-}
-.orbit::after {
-  inset: 24% 4%;
-}
-.orbit span {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  border: 1px solid #dce6e3;
-  z-index: 1;
-  background: white;
-  width: 9%;
-  aspect-ratio: 1;
-  box-shadow: 0 4px 9px #2546350d;
-  border-radius: 32%;
-}
-.orbit svg {
-  width: 61%;
-  height: auto;
-}
-.orbit span:nth-child(1) {
-  left: 6%;
-  top: 38%;
-  color: #079dbb;
-}
-.orbit span:nth-child(2) {
-  right: 19%;
-  top: 12%;
-  color: #111;
-}
-.orbit span:nth-child(3) {
-  right: 1%;
-  top: 30%;
-  color: #2573b8;
-}
-.orbit span:nth-child(4) {
-  right: 4%;
-  top: 59%;
-  color: #a47400;
-}
-.orbit span:nth-child(5) {
-  left: 4%;
-  top: 69%;
-  color: #009dc3;
-}
-.orbit span:nth-child(6) {
-  left: 17%;
-  top: 14%;
-  color: #ef751b;
 }
 .stage .art,
 .avatar,

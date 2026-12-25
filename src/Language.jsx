@@ -1,41 +1,40 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
 import "@fontsource-variable/noto-sans-devanagari/index.css";
-import en from "./resumeData.json";
-import hindi from "./hindi.json";
-
-const hi = {
-  ...en,
-  ...hindi,
-  projects: en.projects.map((p, i) => ({ ...p, ...hindi.projects[i] })),
-  experience: en.experience.map((c, i) => ({ ...c, ...hindi.experience[i] })),
-};
+const files = import.meta.glob(
+  ["./resumeData.json", "./resumeDataHindi.json"],
+  { eager: true, import: "default" },
+);
+const en = files["./resumeData.json"],
+  hi = files["./resumeDataHindi.json"];
+const bilingual = Boolean(en && hi);
 const Language = createContext(null);
 export const useLanguage = () => useContext(Language);
 export function Provider({ children }) {
   const [isHindi, set] = useState(() => {
+    if (!bilingual) return Boolean(hi);
     try {
       return localStorage.getItem("ysm.lang") === "hi";
     } catch {
       return false;
     }
   });
+  const data = isHindi ? hi : en;
   useEffect(() => {
     const lang = isHindi ? "hi" : "en";
     document.documentElement.lang = lang;
-    document.title = isHindi
-      ? "योगेश सिंह मलिक | फ्रंटएंड इंजीनियर · React और Next.js"
-      : "Yogesh Singh Malik | Frontend Engineer · React & Next.js";
+    document.title = data.ui.title;
     try {
       localStorage.setItem("ysm.lang", lang);
     } catch {}
-  }, [isHindi]);
+  }, [isHindi, data]);
   return (
     <Language.Provider
       value={{
+        data,
         isHindi,
-        data: isHindi ? hi : en,
-        t: (english, hindi) => (isHindi ? hindi : english),
-        toggle: () => set(!isHindi),
+        bilingual,
+        t: (key) => data.ui[key] ?? key,
+        toggle: () => bilingual && set((v) => !v),
       }}
     >
       {children}

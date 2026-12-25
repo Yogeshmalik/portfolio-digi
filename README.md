@@ -4,10 +4,10 @@ Frontend engineer in New Delhi. I build React and Next.js interfaces for booking
 
 I worked on hotel search at Tripjack, internal reporting at IndianOil and onboarding for Elba at Novathes. Outside work, I play basketball and take photos.
 
-| Project | What I built |
-| --- | --- |
-| [Kheldhaara](https://kheldhaara.com) | Live updates for a tennis community |
-| [Novathes](https://kolsetu.com) | Multilingual pages and signup flows for Elba |
+| Project                                   | What I built                                                   |
+| ----------------------------------------- | -------------------------------------------------------------- |
+| [Kheldhaara](https://kheldhaara.com)      | Live updates for a tennis community                            |
+| [Novathes](https://kolsetu.com)           | Multilingual pages and signup flows for Elba                   |
 | [TradePhal](https://tradephal.vercel.app) | Calculators for net proceeds, target profit and purchase price |
 
 [GitHub](https://github.com/Yogeshmalik) · [Blog](https://medium.com/@ballerbytes) · [Instagram](https://www.instagram.com/thesixftperspective/) · ysmworking@gmail.com
@@ -25,13 +25,16 @@ Open the address printed by Vite. No keys are needed. Run `npm test` for content
 
 ## Personalise your fork
 
-- Edit `src/resumeData.json` for experience, links, skills and projects. The first three projects appear on the homepage. Adjust the card artwork and demo in `src/main.jsx` when replacing them.
-- Update the introduction and navigation in `src/main.jsx`, the metadata and fallback address in `index.html`, and the colours in `src/style.css`.
-- Replace the photos, logos, PDF and voice clips in `public/` before publishing. The draggable Three.js character in `src/scene.js` loads separately. Drag it or use the arrow keys, and press Home to reset. Browsers without WebGL 2 display the SVG in `src/Portrait.jsx`. The English and Hindi recordings have matching transcripts in `src/resumeData.json` and `src/hindi.json`. Keep the same order for both languages. Mouth movement samples are stored every 50 ms in `src/envelope.json` and `src/hiLevels.json`. Update both downloadable profiles when changing your work history. Remove the Guide component if you prefer a silent page.
+- Edit `src/resumeData.json` and `src/resumeDataHindi.json`. Each contains a full profile, interface labels and transcripts. Delete either file for a single language. Leave at least one. The switch only appears when both files exist.
+- Update metadata and the fallback email in `index.html`. Replace the images, PDFs and recordings in `public/`. English audio starts at `0.mp3`, Hindi at `hi0.mp3`. Each matching digit in `src/envelope.json` or `src/hiLevels.json` represents 50 ms of speech amplitude.
+- Shared fields, project cards, orbit and theme controls live in `src/components/`. The first three projects are featured. Customise the artwork and sale example in `Projects.jsx`.
+- Drag the model horizontally or use Left, Right and Home. The model in `src/scene.js` loads separately. Replace the two WebP first frames in `src/` when changing the model. These also appear when WebGL is unavailable.
+- The sun or moon toggles the theme immediately. Light mode starts at 7 am and dark mode starts at 7 pm local time. A manual choice survives reloads until the next change.
+- Adjust the palette in `src/theme.css`. Reduced motion pauses the orbit and character.
 
 ## Deploy from GitHub
 
-1. Import the repository into Netlify. Use the production branch, build command `npm run build` and publish directory `dist`. The included configuration supplies those build settings.
+1. Import the repository into Netlify. Use the production branch, build command `npm run build` and publish directory `dist`.
 2. Enable form detection in Forms and redeploy. Check that the form named `enquiry` appears.
 3. Under Forms → Submission notifications, add an email notification for that form. Set your own recipient address and confirm it if prompted.
 4. Submit a test on the deployed domain. Check both Forms and the recipient inbox. Future pushes to the connected production branch trigger new builds.

@@ -4,14 +4,7 @@ import hiLevels from "./hiLevels.json";
 import levels from "./envelope.json";
 import { useLanguage } from "./Language";
 
-import {
-  SiReact,
-  SiNextdotjs,
-  SiTypescript,
-  SiJavascript,
-  SiTailwindcss,
-  SiFirebase,
-} from "react-icons/si";
+import Orbit from "./components/Orbit";
 import Portrait from "./Portrait";
 export default function Guide() {
   const { t, data, isHindi } = useLanguage();
@@ -99,88 +92,61 @@ export default function Guide() {
     });
   }
   return (
-    <aside
-      ref={guide}
-      className={playing ? "guide talking" : "guide"}
-      aria-label={t("Audio introduction", "परिचय सुनें")}
-    >
-      <div className="stage">
-        <div className="orbit" aria-hidden="true">
-          {[
-            SiReact,
-            SiNextdotjs,
-            SiTypescript,
-            SiJavascript,
-            SiTailwindcss,
-            SiFirebase,
-          ].map((Icon, i) => (
-            <span key={i}>
-              <Icon />
-            </span>
+    <>
+      <aside
+        ref={guide}
+        className={playing ? "guide talking" : "guide"}
+        aria-label={t("audioIntroduction")}
+      >
+        <div className="stage">
+          <Orbit />
+          <button
+            className="art"
+            aria-label={ready ? t("rotationHelp") : t("playIntroduction")}
+            onClick={() => choose(0)}
+            onKeyDown={(e) => scene.current?.key(e)}
+          >
+            <canvas
+              className={ready ? "avatar ready" : "avatar"}
+              ref={canvas}
+              aria-hidden="true"
+            />
+            {!ready && <Portrait />}
+          </button>
+        </div>
+        {ready && (
+          <button className="reset" onClick={() => scene.current?.reset()}>
+            <RotateCcw /> {t("dragSidewaysResetView")}
+          </button>
+        )}
+        <div className="choices">
+          {[t("introLabel"), t("mySkills"), t("howIHelp")].map((label, i) => (
+            <button
+              key={label}
+              aria-pressed={playing && selected === i}
+              onClick={() => choose(i)}
+            >
+              {playing && selected === i ? (
+                <Pause />
+              ) : i === 0 ? (
+                <Play />
+              ) : (
+                <AudioLines />
+              )}
+              {label}
+            </button>
           ))}
         </div>
-        <button
-          className="art"
-          aria-label={
-            ready
-              ? t(
-                  "Play introduction or drag to rotate. Use arrow keys to rotate and Home to reset.",
-                  "परिचय सुनें या घुमाने के लिए खींचें। तीर वाली कुंजियों से घुमाएँ और Home से वापस लाएँ।",
-                )
-              : t("Play introduction", "परिचय सुनें")
-          }
-          onClick={() => choose(0)}
-          onKeyDown={(e) => scene.current?.key(e)}
-        >
-          <canvas
-            className={ready ? "avatar ready" : "avatar"}
-            ref={canvas}
-            aria-hidden="true"
-          />
-          {!ready && <Portrait />}
-        </button>
-      </div>
-      {ready && (
-        <button className="reset" onClick={() => scene.current?.reset()}>
-          <RotateCcw />{" "}
-          {t("Drag to rotate · Reset view", "खींचकर घुमाएँ · वापस लाएँ")}
-        </button>
-      )}
-      <div className="choices">
-        {[
-          t("Meet me · 26s", "परिचय"),
-          t("My skills", "मेरी स्किल्स"),
-          t("How I help", "मेरी सेवाएँ"),
-        ].map((label, i) => (
-          <button
-            key={label}
-            aria-pressed={playing && selected === i}
-            onClick={() => choose(i)}
-          >
-            {playing && selected === i ? (
-              <Pause />
-            ) : i === 0 ? (
-              <Play />
-            ) : (
-              <AudioLines />
-            )}
-            {label}
-          </button>
-        ))}
-      </div>
-      <audio
-        ref={audio}
-        onPlaying={() => play(true)}
-        onPause={() => play(false)}
-        onEnded={() => play(false)}
-      />
+        <audio
+          ref={audio}
+          onPlaying={() => play(true)}
+          onPause={() => play(false)}
+          onEnded={() => play(false)}
+        />
+      </aside>
       {selected >= 0 && (
         <div className="transcript" aria-live="polite">
-          <small>
-            {failed
-              ? t("Audio unavailable", "आवाज़ उपलब्ध नहीं है")
-              : t("Voiceover", "आवाज़ के साथ पढ़ें")}
-          </small>{" "}
+          <small>{failed ? t("audioUnavailable") : t("voiceover")}</small>{" "}
           {data.answers[selected]}{" "}
           <button
             onClick={() => {
@@ -188,10 +154,10 @@ export default function Guide() {
               set(-1);
             }}
           >
-            {t("Close", "बंद करें")}
+            {t("close")}
           </button>
         </div>
       )}
-    </aside>
+    </>
   );
 }
