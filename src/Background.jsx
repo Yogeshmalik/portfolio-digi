@@ -142,22 +142,24 @@ export function About() {
           </div>
         </div>
       </section>
-      <section id="about">
-        <div className="wrap columns">
+      <section id="about" className="wrap">
+        <Landing>
+          <img
+            className="photo"
+            src="/profilepic.jpg"
+            loading="lazy"
+            alt={data.name}
+          />
           <div>
-            <Landing>
-              <img
-                className="photo"
-                src="/profilepic.jpg"
-                loading="lazy"
-                alt={data.name}
-              />
-              <small>{t("newDelhiIndia")}</small>
-              <h2>
-                {t("aboutMe")}
-                <span>.</span>
-              </h2>
-            </Landing>
+            <small>{t("newDelhiIndia")}</small>
+            <h2>
+              {t("aboutMe")}
+              <span>.</span>
+            </h2>
+          </div>
+        </Landing>
+        <div className="aboutContent">
+          <div className="bio">
             {data.about.map((text) => (
               <p key={text}>{text}</p>
             ))}
@@ -166,11 +168,14 @@ export function About() {
             {data.activities.map(([title, body], i) => {
               const Icon = [Trophy, MapPin][i] || MapPin;
               return (
-                <div key={title}>
-                  <h3>
-                    <Icon /> {title}
-                  </h3>
-                  <p>{body}</p>
+                <div className="story" key={title}>
+                  <span className="storyIcon">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                  </div>
                 </div>
               );
             })}

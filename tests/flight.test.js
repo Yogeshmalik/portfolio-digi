@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { destination, sections } from "../src/lib/flight.js";
+import { destination, sections, turnForFlight } from "../src/lib/flight.js";
 test("travel starts halfway through each interval and ignores tiny reversals", () => {
   const s = [0, 700, 1500, 2400, 3100, 3600];
   for (let i = 1; i < s.length; i++) {
@@ -33,4 +33,15 @@ test("one caption, amplitude track and recording per landing in each available l
       assert.ok(Math.abs(bytes / 12000 - levels[i].length / 20) < 0.35);
     });
   }
+});
+
+test("only upward flights turn away and a reversal continues from the current angle", () => {
+  for (const t of [0, 0.1, 0.4, 0.7, 1])
+    assert.equal(turnForFlight(t, false), 0);
+  assert.equal(turnForFlight(0, true), 0);
+  assert.equal(turnForFlight(0.5, true), Math.PI);
+  assert.equal(turnForFlight(1, true), 0);
+  const interrupted = turnForFlight(0.2, true);
+  assert.equal(turnForFlight(0, false, interrupted), interrupted);
+  assert.equal(turnForFlight(0.4, false, interrupted), 0);
 });

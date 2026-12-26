@@ -4,8 +4,7 @@ import hiLevels from "./hiLevels.json";
 import levels from "./envelope.json";
 import { useLanguage } from "./Language";
 
-import { createPortal } from "react-dom";
-import { follow, sections } from "./lib/flight";
+import { follow } from "./lib/flight";
 import tourEn from "./tour-en.json";
 import tourHi from "./tour-hi.json";
 import "./flight.css";
@@ -246,33 +245,11 @@ export default function Guide({ children, flying }) {
           )}
         </div>
       </div>
-      {place > 0 &&
-        lastClip >= 3 &&
-        createPortal(
-          <div
-            className="sectionSpeech"
-            role="status"
-            data-open={selected >= 3}
-            inert={selected < 3}
-          >
-            <div>
-              <p>
-                {failed && t("audioUnavailable") + " "}
-                {data.tour[lastClip - 3].text}{" "}
-                <button
-                  onClick={() => {
-                    audio.current.pause();
-                    cancelDismiss();
-                    set(-1);
-                  }}
-                >
-                  {t("close")}
-                </button>
-              </p>
-            </div>
-          </div>,
-          document.querySelector("#" + sections[place] + " .landingNote"),
-        )}
+      {place > 0 && lastClip >= 3 && selected >= 3 && (
+        <span className="tourCaption" role="status">
+          {failed ? t("audioUnavailable") : data.tour[lastClip - 3].text}
+        </span>
+      )}
     </>
   );
 }

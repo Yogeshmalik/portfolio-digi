@@ -824,7 +824,7 @@ h4 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 7%;
-  border-top: 1px solid var(--line);
+  /* border-top: 1px solid var(--line); */
 }
 .offcourt h3 {
   font-size: 21px;

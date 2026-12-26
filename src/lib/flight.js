@@ -14,6 +14,19 @@ export function destination(stops, scroll, current, max) {
   return index;
 }
 
+// Ease into a back view, hold it through the climb, then face the reader.
+export function turnForFlight(progress, upward, initial = 0) {
+  const ease = (n) => {
+    const x = Math.min(1, Math.max(0, n));
+    return x * x * (3 - 2 * x);
+  };
+  const target = upward ? Math.PI : 0;
+  return (
+    (initial + (target - initial) * ease(progress / 0.28)) *
+    ease((1 - progress) / 0.28)
+  );
+}
+
 export const sections = [
   "home",
   "work",
@@ -85,12 +98,15 @@ export function follow(button, scene, enabled, arrive) {
     }
     if (changed) {
       const origin = position;
+      const upward = next < current;
       current = next;
       arrive(current);
       if (!first && !reduce.matches && origin) {
         const dx = targets[current].x - origin.x;
         trip = {
           start: now,
+          upward,
+          initialTurn: trip?.turn || 0,
           origin: {
             ...origin,
             y: Math.max(
@@ -121,6 +137,7 @@ export function follow(button, scene, enabled, arrive) {
       const t = reduce.matches
         ? 1
         : Math.min(1, (now - trip.start) / trip.duration);
+      trip.turn = turnForFlight(t, trip.upward, trip.initialTurn);
       const k = t * t * (3 - 2 * t);
       const from = trip.origin;
       const arc = Math.sin(Math.PI * t);
@@ -146,7 +163,7 @@ export function follow(button, scene, enabled, arrive) {
         position = goal;
       } else wake();
     }
-    scene.current?.flight?.(lift, tilt, current);
+    scene.current?.flight?.(lift, tilt, current, trip?.turn || 0);
     button.style.transform =
       "translate3d(" +
       position.x +

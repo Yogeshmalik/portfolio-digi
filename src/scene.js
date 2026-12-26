@@ -68,7 +68,8 @@ export function mount(canvas, guide, onLoss, onReady) {
     hair = 0x191820,
     gold = 0xffb818,
     trim = 0x522687;
-  const rig = group(scene),
+  const facing = group(scene),
+    rig = group(facing),
     body = group(rig),
     head = group(body, 0, 0.76, 0);
   // Wrap a single textile around the torso. The UV seam runs down the back.
@@ -862,8 +863,15 @@ export function mount(canvas, guide, onLoss, onReady) {
   io.observe(canvas);
   frame = requestAnimationFrame(paint);
   return {
-    flight(amount, tilt, place) {
-      if (amount === lift && bank === tilt && place === stop) return;
+    flight(amount, tilt, place, turn = 0) {
+      if (
+        amount === lift &&
+        bank === tilt &&
+        place === stop &&
+        turn === facing.rotation.y
+      )
+        return;
+      facing.rotation.y = turn;
       const small = Boolean(stop && !lift);
       stop = place;
       lift = amount;

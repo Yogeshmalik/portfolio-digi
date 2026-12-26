@@ -307,15 +307,15 @@
     },
     {
       "label": "Skills",
-      "text": "I work mostly with React and TypeScript. I also build dashboards and connect them to live data."
+      "text": "I work mostly with React and Next.js. Here are the tools I use to build, test and ship web apps."
     },
     {
       "label": "About me",
-      "text": "Growing up in an Army family meant changing schools a lot. Finding a basketball court was how I made friends."
+      "text": "Growing up in an Army family meant changing schools a lot. Basketball helped me make friends in every city. I even got to play for Pune University."
     },
     {
       "label": "Contact",
-      "text": "Tell me what’s slowing your team down. Even a rough idea is enough to start a conversation."
+      "text": "Have a project in mind, or looking for someone to join your team? I’d love to hear what you’re working on."
     }
   ]
 }
