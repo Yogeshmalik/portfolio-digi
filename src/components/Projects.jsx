@@ -1,3 +1,4 @@
+import Landing from "./Landing";
 import React, { useRef, useEffect, useState } from "react";
 import {
   ArrowUpRight,
@@ -90,10 +91,12 @@ export default function Projects() {
   return (
     <section id="work" className="tint">
       <div className="wrap">
-        <h2>
-          {t("projectsHeading")}
-          <span>.</span>
-        </h2>
+        <Landing>
+          <h2>
+            {t("projectsHeading")}
+            <span>.</span>
+          </h2>
+        </Landing>
         <div className="grid" id="project-grid">
           {data.projects.map((p, i) => {
             const Icon = [Monitor, Layers, MessagesSquare][i - 5] || Monitor;

@@ -1,3 +1,4 @@
+import Landing from "./components/Landing";
 import Field from "./components/Field";
 import { validate } from "./lib/validation";
 import React, { useState, useRef } from "react";
@@ -57,8 +58,10 @@ export default function Contact() {
     <footer id="contact">
       <div className="wrap columns">
         <div>
-          <small>{t("contact")}</small>
-          <h2>{t("contactAction")}</h2>
+          <Landing>
+            <small>{t("contact")}</small>
+            <h2>{t("contactAction")}</h2>
+          </Landing>
           <p>{t("contactPrompt")}</p>
           <div className="mail">
             <Mail />

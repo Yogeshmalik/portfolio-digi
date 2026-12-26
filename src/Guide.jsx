@@ -4,9 +4,14 @@ import hiLevels from "./hiLevels.json";
 import levels from "./envelope.json";
 import { useLanguage } from "./Language";
 
+import { createPortal } from "react-dom";
+import { follow, sections } from "./lib/flight";
+import tourEn from "./tour-en.json";
+import tourHi from "./tour-hi.json";
+import "./flight.css";
 import Orbit from "./components/Orbit";
 import Portrait from "./Portrait";
-export default function Guide({ children }) {
+export default function Guide({ children, flying }) {
   const { t, data, isHindi } = useLanguage();
   const canvas = useRef(null),
     scene = useRef(null);
@@ -33,6 +38,28 @@ export default function Guide({ children }) {
       scene.current?.dispose();
     };
   }, []);
+  const pilot = useRef(null),
+    controller = useRef(null),
+    enabled = useRef(flying);
+  const [place, move] = useState(0);
+  useEffect(() => {
+    try {
+      enabled.current = localStorage.getItem("ysm.flight") !== "off";
+    } catch {}
+    controller.current = follow(pilot.current, scene, enabled, (index) => {
+      audio.current.pause();
+      clearTimeout(dismiss.current);
+      set(-1);
+      remember(-1);
+      play(false);
+      move(index);
+    });
+    return () => controller.current.dispose();
+  }, []);
+  useEffect(() => {
+    if (flying !== null) enabled.current = flying;
+    controller.current?.wake();
+  }, [flying, ready]);
   const audio = useRef(null);
   const [selected, set] = useState(-1),
     [playing, play] = useState(false),
@@ -48,10 +75,12 @@ export default function Guide({ children }) {
       return;
     const node = guide.current;
     const timer = setInterval(() => {
+      const track =
+        selected < 3
+          ? (isHindi ? hiLevels : levels)[selected]
+          : (isHindi ? tourHi : tourEn)[selected - 3];
       const level = Number(
-        (isHindi ? hiLevels : levels)[selected]?.[
-          Math.floor(audio.current.currentTime * 20)
-        ] || 0,
+        track?.[Math.floor(audio.current.currentTime * 20)] || 0,
       );
       node.style.setProperty("--jaw", String(0.2 + level * 0.11));
     }, 40);
@@ -98,7 +127,7 @@ export default function Guide({ children }) {
       a.pause();
       return;
     }
-    if (selected !== i) {
+    if (selected !== i || a.ended) {
       a.src = (isHindi ? "/hi" : "/") + i + ".mp3";
       set(i);
     }
@@ -109,6 +138,39 @@ export default function Guide({ children }) {
   }
   return (
     <>
+      <div className="pilotLayer">
+        <button
+          ref={pilot}
+          className="art pilot"
+          aria-pressed={playing && selected === (place ? place + 2 : 0)}
+          aria-label={
+            place
+              ? t("hearSection") + " " + data.tour[place - 1].label
+              : ready
+                ? t("rotationHelp")
+                : t("playIntroduction")
+          }
+          onClick={() => choose(place ? place + 2 : 0)}
+          onKeyDown={(e) => scene.current?.key(e)}
+        >
+          <span className="gust" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <canvas
+            className={ready ? "avatar ready" : "avatar"}
+            ref={canvas}
+            aria-hidden="true"
+          />
+          {!ready && <Portrait />}
+          {place > 0 && (
+            <span className="listenBadge" aria-hidden="true">
+              {playing ? <Pause /> : <AudioLines />}
+            </span>
+          )}
+        </button>
+      </div>
       <div className="heroScene">
         <div className="sweeps" aria-hidden="true">
           <i />
@@ -122,20 +184,10 @@ export default function Guide({ children }) {
             aria-label={t("audioIntroduction")}
           >
             <div className="stage">
+              <div className="initialPortrait">
+                <Portrait />
+              </div>
               <Orbit />
-              <button
-                className="art"
-                aria-label={ready ? t("rotationHelp") : t("playIntroduction")}
-                onClick={() => choose(0)}
-                onKeyDown={(e) => scene.current?.key(e)}
-              >
-                <canvas
-                  className={ready ? "avatar ready" : "avatar"}
-                  ref={canvas}
-                  aria-hidden="true"
-                />
-                {!ready && <Portrait />}
-              </button>
             </div>
             {ready && (
               <button className="reset" onClick={() => scene.current?.reset()}>
@@ -173,11 +225,11 @@ export default function Guide({ children }) {
       </div>
       <div
         className="speechPanel"
-        data-open={selected >= 0}
-        inert={selected < 0}
+        data-open={selected >= 0 && selected < 3}
+        inert={selected < 0 || selected >= 3}
       >
         <div>
-          {lastClip >= 0 && (
+          {lastClip >= 0 && lastClip < 3 && (
             <div className="transcript" aria-live="polite">
               <small>{failed ? t("audioUnavailable") : t("voiceover")}</small>{" "}
               {data.answers[lastClip]}{" "}
@@ -194,6 +246,33 @@ export default function Guide({ children }) {
           )}
         </div>
       </div>
+      {place > 0 &&
+        lastClip >= 3 &&
+        createPortal(
+          <div
+            className="sectionSpeech"
+            role="status"
+            data-open={selected >= 3}
+            inert={selected < 3}
+          >
+            <div>
+              <p>
+                {failed && t("audioUnavailable") + " "}
+                {data.tour[lastClip - 3].text}{" "}
+                <button
+                  onClick={() => {
+                    audio.current.pause();
+                    cancelDismiss();
+                    set(-1);
+                  }}
+                >
+                  {t("close")}
+                </button>
+              </p>
+            </div>
+          </div>,
+          document.querySelector("#" + sections[place] + " .landingNote"),
+        )}
     </>
   );
 }

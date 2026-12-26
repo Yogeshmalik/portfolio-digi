@@ -1,3 +1,4 @@
+import Landing from "./components/Landing";
 import React, { useState, useRef } from "react";
 import {
   ChevronDown,
@@ -85,11 +86,13 @@ export function Experience() {
   return (
     <section className="wrap columns" id="experience">
       <div>
-        <small>{t("experience")}</small>
-        <h2>
-          {t("experienceHeading")}
-          <span>.</span>
-        </h2>
+        <Landing>
+          <small>{t("experience")}</small>
+          <h2>
+            {t("experienceHeading")}
+            <span>.</span>
+          </h2>
+        </Landing>
         <p>{t("experienceHelp")}</p>
       </div>
       <div>
@@ -109,58 +112,71 @@ const tech = [
 export function About() {
   const { t, data } = useLanguage();
   return (
-    <section className="tint" id="about">
-      <div className="wrap columns">
-        <div>
-          <img
-            className="photo"
-            src="/profilepic.jpg"
-            loading="lazy"
-            alt={data.name}
-          />
-          <small>{t("newDelhiIndia")}</small>
-          <h2>
-            {t("aboutMe")}
-            <span>.</span>
-          </h2>
-          {data.about.map((text) => (
-            <p key={text}>{text}</p>
-          ))}
+    <>
+      <section className="tint" id="skills">
+        <div className="wrap">
+          <Landing>
+            <h2>
+              {t("whatIWorkWith")}
+              <span>.</span>
+            </h2>
+          </Landing>{" "}
+          <div className="skillGrid">
+            {data.skills.map(([title, list], i) => (
+              <div key={title} className="skill">
+                <h4>{title}</h4>
+                <ul className="techlist">
+                  {list.split(", ").map((label, j) => {
+                    const Icon = tech[i]?.[j] || CodeXml;
+                    return (
+                      <li key={label}>
+                        <Icon aria-hidden="true" />
+                        {label}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+            <p className="workflow">{t("workflow")}</p>
+          </div>
         </div>
-        <div>
-          <h3>{t("whatIWorkWith")}</h3>
-          {data.skills.map(([title, list], i) => (
-            <div key={title} className="skill">
-              <h4>{title}</h4>
-              <ul className="techlist">
-                {list.split(", ").map((label, j) => {
-                  const Icon = tech[i]?.[j] || CodeXml;
-                  return (
-                    <li key={label}>
-                      <Icon aria-hidden="true" />
-                      {label}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-          <p className="workflow">{t("workflow")}</p>
+      </section>
+      <section id="about">
+        <div className="wrap columns">
+          <div>
+            <Landing>
+              <img
+                className="photo"
+                src="/profilepic.jpg"
+                loading="lazy"
+                alt={data.name}
+              />
+              <small>{t("newDelhiIndia")}</small>
+              <h2>
+                {t("aboutMe")}
+                <span>.</span>
+              </h2>
+            </Landing>
+            {data.about.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </div>
+          <div className="offcourt">
+            {data.activities.map(([title, body], i) => {
+              const Icon = [Trophy, MapPin][i] || MapPin;
+              return (
+                <div key={title}>
+                  <h3>
+                    <Icon /> {title}
+                  </h3>
+                  <p>{body}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </div>
-      <div className="wrap offcourt">
-        {data.activities.map(([title, body], i) => {
-          const Icon = [Trophy, MapPin][i] || MapPin;
-          return (
-            <div key={title}>
-              <h3>
-                <Icon /> {title}
-              </h3>
-              <p>{body}</p>
-            </div>
-          );
-        })}
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

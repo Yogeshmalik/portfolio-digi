@@ -185,13 +185,22 @@
     }
   ],
   "skills": [
-    ["फ्रंटएंड", "React, Next.js, TypeScript, JavaScript, Tailwind CSS"],
+    [
+      "फ्रंटएंड",
+      "React, Next.js, TypeScript, JavaScript, Tailwind CSS"
+    ],
     [
       "डेटा और परफ़ॉर्मेंस",
       "Redux Toolkit, AG Grid, वर्चुअलाइज़ेशन, लेज़ी लोडिंग"
     ],
-    ["इंटीग्रेशन", "REST APIs, Firebase, AWS Amplify, Cognito, Zoho CRM"],
-    ["कोडिंग टूल्स", "Claude, Codex, GitHub Copilot, Gemini"]
+    [
+      "इंटीग्रेशन",
+      "REST APIs, Firebase, AWS Amplify, Cognito, Zoho CRM"
+    ],
+    [
+      "कोडिंग टूल्स",
+      "Claude, Codex, GitHub Copilot, Gemini"
+    ]
   ],
   "blog": "https://medium.com/@ballerbytes",
   "about": [
@@ -279,7 +288,34 @@
     "useLight": "लाइट मोड चालू करें",
     "useDark": "डार्क मोड चालू करें",
     "description": "दिल्ली के फ्रंटएंड इंजीनियर योगेश सिंह मलिक (yogeshsm) के React और Next.js प्रोजेक्ट देखें। Tripjack, IndianOil, TradePhal और Kheldhaara में मेरा काम।",
-    "liveTools": "TradePhal का कैलकुलेटर खोलें"
+    "liveTools": "TradePhal का कैलकुलेटर खोलें",
+    "pinGuide": "योगेश को होम पर रखें",
+    "freeGuide": "हर सेक्शन पर साथ चलें",
+    "flightMode": "उड़ता हुआ गाइड",
+    "hearSection": "सुनें या रोकें",
+    "Skills": "स्किल्स"
   },
-  "handle": "yogeshsm"
+  "handle": "yogeshsm",
+  "tour": [
+    {
+      "label": "प्रोजेक्ट",
+      "text": "मैंने ट्रेडफल एक सवाल के लिए बनाया था। टैक्स और सारे खर्चे काटकर मेरे हाथ में कितना आएगा?"
+    },
+    {
+      "label": "अनुभव",
+      "text": "किस कंपनी में मैंने क्या बनाया और कौन सी दिक्कत हल की? जानने के लिए कंपनी के नाम पर क्लिक कीजिए।"
+    },
+    {
+      "label": "स्किल्स",
+      "text": "मैं रिएक्ट और टाइपस्क्रिप्ट से वेब ऐप्स बनाता हूँ। साथ ही उन ऐप्स को ज़रूरी सेवाओं से जोड़ता हूँ।"
+    },
+    {
+      "label": "मेरे बारे में",
+      "text": "आर्मी परिवार में पला बढ़ा हूँ, तो स्कूल कई बार बदले। नए दोस्त बनाने के लिए बस बास्केटबॉल का कोर्ट ढूँढ लेता था।"
+    },
+    {
+      "label": "संपर्क",
+      "text": "आपकी टीम का काम कहाँ अटक रहा है? बस इतना बता दीजिए। बाकी हम साथ मिलकर समझ लेंगे।"
+    }
+  ]
 }

@@ -64,13 +64,13 @@ function Top() {
     </a>
   );
 }
-function Header() {
+function Header({ flying, onFlight }) {
   const { isHindi, t, toggle, bilingual } = useLanguage();
   const [bar, setBar] = useState("");
   const [active, activate] = useState("home");
   useEffect(() => {
-    const sections = ["work", "experience", "about", "contact"].map((id) =>
-      document.getElementById(id),
+    const sections = ["work", "experience", "skills", "about", "contact"].map(
+      (id) => document.getElementById(id),
     );
     const update = () => {
       setBar(
@@ -131,7 +131,7 @@ function Header() {
           {t("firstName")}
         </a>
         <nav id="navigation" className={open ? "show" : ""}>
-          {["Home", "Work", "Experience", "About"].map((n) => (
+          {["Home", "Work", "Experience", "Skills", "About"].map((n) => (
             <a
               href={"#" + n.toLowerCase()}
               key={n}
@@ -142,6 +142,18 @@ function Header() {
           ))}
         </nav>
         <div className="actions">
+          <button
+            className="flightSwitch"
+            aria-pressed={flying}
+            aria-label={t("flightMode")}
+            title={t(flying ? "pinGuide" : "freeGuide")}
+            onClick={() => {
+              onFlight();
+              set(false);
+            }}
+          >
+            <img alt="" src={flying ? "/flying.webp" : "/standing.webp"} />
+          </button>
           <ThemePicker />
           {bilingual && (
             <button
@@ -186,15 +198,30 @@ function Header() {
 }
 
 function App() {
+  const [flying, setFlying] = useState(null);
+  useEffect(() => {
+    try {
+      setFlying(localStorage.getItem("ysm.flight") !== "off");
+    } catch {
+      setFlying(true);
+    }
+  }, []);
+  function toggleFlight() {
+    setFlying(!flying);
+    try {
+      localStorage.setItem("ysm.flight", flying ? "off" : "on");
+    } catch {}
+  }
+
   const { isHindi, t, data } = useLanguage();
   return (
     <>
       <a href="#work" className="skip">
         {t("skipToWork")}
       </a>
-      <Header />
+      <Header flying={flying !== false} onFlight={toggleFlight} />
       <main>
-        <Guide>
+        <Guide flying={flying}>
           <div>
             <div className="available">
               <i />

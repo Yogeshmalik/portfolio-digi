@@ -549,11 +549,21 @@ export function mount(canvas, guide, onLoss, onReady) {
           weight * (0.81 * (1 - point) * (1 - dribble) - 0.78 * dribble));
       hand.rotation.x = (1 - point) * (0.62 + dribble * 1.07);
       hand.rotation.y = s * 0.25 * (1 - point);
+      hand.rotation.z = between(
+        hand.rotation.z,
+        s < 0 ? -0.98 : -0.08,
+        tilt.carry,
+      );
+      hand.rotation.x = between(hand.rotation.x, s < 0 ? 0.36 : 0, tilt.carry);
       fingers.forEach(({ base, tip, j }) => {
         const folded = j === 0 ? 0 : point;
         base.rotation.z =
           -s * (j - 1.45) * (0.095 + 0.132 * dribble) * (1 - point);
-        base.rotation.x = 0.12 + folded * 1.23 + 0.24 * dribble;
+        base.rotation.x =
+          0.12 +
+          folded * 1.23 +
+          0.24 * dribble +
+          (s < 0 ? 0.42 * tilt.carry : 0.84 * lift);
         tip.rotation.x = 0.23 + 0.74 * folded + 0.18 * dribble;
       });
     };
@@ -624,8 +634,46 @@ export function mount(canvas, guide, onLoss, onReady) {
   }
   ball.rotation.order = "YXZ";
   // A dribble, hand-to-hand pass and finger spin share the same ball and hand positions.
+  let lift = 0,
+    bank = 0,
+    stop = 0,
+    activity = 0;
+  // The back of the hood unfolds into a small rippling panel, with no cloth solver.
+  const cloth = new T.PlaneGeometry(1, 1, 16, 10);
+  const cape = mesh(body, cloth, 0xfabc38);
+  cape.material.side = T.DoubleSide;
+  function stream(t) {
+    cape.visible = lift > 0.025;
+    if (!cape.visible) return;
+    cape.material.color.copy(materials.get(gold).color);
+    const points = cloth.attributes.position;
+    for (let j = 0; j <= 10; j++)
+      for (let i = 0; i <= 16; i++) {
+        const u = i / 8 - 1,
+          v = j / 10,
+          wave = sin(8 * v - 11 * t + u * 2);
+        points.setXYZ(
+          j * 17 + i,
+          u * (0.66 + v * lift * 1.03) - bank * v * (1.45 + 0.17 * wave),
+          -0.57 - v * lift * (1.87 + 0.17 * wave - 0.21 * u * u),
+          -0.54 - v * (0.52 + 0.22 * sin(6 * u + wave) + 0.18 * wave),
+        );
+      }
+    points.needsUpdate = true;
+    cloth.computeVertexNormals();
+  }
   function pose(t) {
-    const cycle = t % 12;
+    stream(t);
+    rig.rotation.x = -0.16 * lift;
+    rig.rotation.z = -bank * 0.12;
+    const cycle =
+      activity === 1 || activity === 3
+        ? 1.2 + 0.86 * sin(t * 1.6)
+        : activity === 2
+          ? 3.5 + (t % 0.91)
+          : activity === 4
+            ? 6.6 + 0.41 * (1 - cos(t * 2))
+            : t % 12;
     const pass = smooth((cycle - 6.6) / 0.82),
       back = smooth((cycle - 9.75) / 0.84),
       side = pass - back;
@@ -642,6 +690,9 @@ export function mount(canvas, guide, onLoss, onReady) {
     const y =
       -0.93 + 1.61 * spin - 1.18 * bounce + 0.46 * arc + 0.029 * sin(t * 4);
     ball.position.set(x, y, 1.01 + 0.46 * arc);
+    const wave = activity === 5 ? 1 : 0;
+    const carry = Math.max(lift, wave);
+    ball.position.lerp(V(-1.06, -1.17, 1.13), carry);
     ball.rotation.set(
       0.21 + 0.18 * sin(t * 2),
       t * 2.1 + 0.31 * sin(t * 3) - 0.22,
@@ -668,7 +719,19 @@ export function mount(canvas, guide, onLoss, onReady) {
         ball.position.z - 0.24 * dribble - 0.06,
       );
       hand.lerp(goal, weight);
-      arm(hand, spin * weight, { dribble: dribble * weight, weight });
+      if (s < 0) hand.lerp(V(-1.41, -1.52, 0.92), carry);
+      else {
+        hand.lerp(
+          V(1.52 + 0.23 * sin(t * 7) * smooth(2.5 - (t % 6)), 0.14, 0.53),
+          wave,
+        );
+        hand.lerp(V(1.18, 0.91, 0.34), lift);
+      }
+      arm(hand, spin * weight * (1 - carry), {
+        dribble: dribble * weight * (1 - carry),
+        weight: weight * (1 - carry) + carry,
+        carry,
+      });
     });
     const talking = guide.classList.contains("talking"),
       jaw = talking
@@ -745,8 +808,9 @@ export function mount(canvas, guide, onLoss, onReady) {
   });
   let firstFrame = true;
   function paint(now) {
+    if (!visible) return;
     frame = requestAnimationFrame(paint);
-    if (!visible || (!dirty && (reduce.matches || now - last < 32))) return;
+    if (!dirty && (reduce.matches || now - last < (stop ? 48 : 32))) return;
     if (!firstFrame && !reduce.matches)
       elapsed += Math.min(0.12, (now - last) / 1000);
     last = now;
@@ -774,23 +838,41 @@ export function mount(canvas, guide, onLoss, onReady) {
     webglcontextlost: onLoss,
   };
   for (const [k, v] of Object.entries(events)) canvas.addEventListener(k, v);
-  const resize = new ResizeObserver(() => {
+  function resizeCanvas() {
     const w = Math.max(1, canvas.clientWidth);
     renderer.setSize(
-      Math.min(1100, w * Math.min(devicePixelRatio, 2)),
-      (Math.min(1100, w * Math.min(devicePixelRatio, 2)) * 5.6) / 6.9,
+      Math.min(1100, w * Math.min(devicePixelRatio, stop && !lift ? 0.8 : 2)),
+      (Math.min(1100, w * Math.min(devicePixelRatio, stop && !lift ? 0.8 : 2)) *
+        5.6) /
+        6.9,
       false,
     );
     dirty = true;
-  });
+  }
+  const resize = new ResizeObserver(resizeCanvas);
   resize.observe(canvas);
   const io = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting === visible) return;
     visible = entry.isIntersecting;
-    dirty = true;
+    if (visible) {
+      dirty = true;
+      frame = requestAnimationFrame(paint);
+    } else cancelAnimationFrame(frame);
   });
   io.observe(canvas);
   frame = requestAnimationFrame(paint);
   return {
+    flight(amount, tilt, place) {
+      if (amount === lift && bank === tilt && place === stop) return;
+      const small = Boolean(stop && !lift);
+      stop = place;
+      lift = amount;
+      bank = tilt;
+      if (lift > 0.94 || !lift) activity = place;
+      if (small !== Boolean(stop && !lift)) resizeCanvas();
+      if (lift) rig.rotation.y *= 1 - lift;
+      dirty = true;
+    },
     reset,
     key,
     dispose() {
