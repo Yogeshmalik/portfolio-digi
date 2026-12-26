@@ -6,7 +6,7 @@ import { useLanguage } from "./Language";
 
 import Orbit from "./components/Orbit";
 import Portrait from "./Portrait";
-export default function Guide() {
+export default function Guide({ children }) {
   const { t, data, isHindi } = useLanguage();
   const canvas = useRef(null),
     scene = useRef(null);
@@ -60,10 +60,24 @@ export default function Guide() {
       node.style.removeProperty("--jaw");
     };
   }, [selected, playing, isHindi]);
+  const [lastClip, remember] = useState(-1);
+  const dismiss = useRef();
+  const cancelDismiss = () => clearTimeout(dismiss.current);
+  useEffect(() => () => clearTimeout(dismiss.current), []);
+  function finish() {
+    play(false);
+    cancelDismiss();
+    dismiss.current = setTimeout(() => set(-1), 1000);
+  }
   const previous = useRef(isHindi);
   useEffect(() => {
     if (previous.current === isHindi) return;
     previous.current = isHindi;
+    if (audio.current.ended) {
+      cancelDismiss();
+      set(-1);
+      return;
+    }
     const a = audio.current;
     const resume = !a.paused;
     a.pause();
@@ -77,6 +91,8 @@ export default function Guide() {
     }
   }, [isHindi, selected]);
   function choose(i) {
+    cancelDismiss();
+    remember(i);
     const a = audio.current;
     if (selected === i && !a.paused) {
       a.pause();
@@ -93,71 +109,91 @@ export default function Guide() {
   }
   return (
     <>
-      <aside
-        ref={guide}
-        className={playing ? "guide talking" : "guide"}
-        aria-label={t("audioIntroduction")}
-      >
-        <div className="stage">
-          <Orbit />
-          <button
-            className="art"
-            aria-label={ready ? t("rotationHelp") : t("playIntroduction")}
-            onClick={() => choose(0)}
-            onKeyDown={(e) => scene.current?.key(e)}
-          >
-            <canvas
-              className={ready ? "avatar ready" : "avatar"}
-              ref={canvas}
-              aria-hidden="true"
-            />
-            {!ready && <Portrait />}
-          </button>
+      <div className="heroScene">
+        <div className="sweeps" aria-hidden="true">
+          <i />
+          <i />
         </div>
-        {ready && (
-          <button className="reset" onClick={() => scene.current?.reset()}>
-            <RotateCcw /> {t("dragSidewaysResetView")}
-          </button>
-        )}
-        <div className="choices">
-          {[t("introLabel"), t("mySkills"), t("howIHelp")].map((label, i) => (
-            <button
-              key={label}
-              aria-pressed={playing && selected === i}
-              onClick={() => choose(i)}
-            >
-              {playing && selected === i ? (
-                <Pause />
-              ) : i === 0 ? (
-                <Play />
-              ) : (
-                <AudioLines />
+        <section className="wrap hero">
+          {children}
+          <aside
+            ref={guide}
+            className={playing ? "guide talking" : "guide"}
+            aria-label={t("audioIntroduction")}
+          >
+            <div className="stage">
+              <Orbit />
+              <button
+                className="art"
+                aria-label={ready ? t("rotationHelp") : t("playIntroduction")}
+                onClick={() => choose(0)}
+                onKeyDown={(e) => scene.current?.key(e)}
+              >
+                <canvas
+                  className={ready ? "avatar ready" : "avatar"}
+                  ref={canvas}
+                  aria-hidden="true"
+                />
+                {!ready && <Portrait />}
+              </button>
+            </div>
+            {ready && (
+              <button className="reset" onClick={() => scene.current?.reset()}>
+                <RotateCcw /> {t("dragSidewaysResetView")}
+              </button>
+            )}
+            <div className="choices">
+              {[t("introLabel"), t("mySkills"), t("howIHelp")].map(
+                (label, i) => (
+                  <button
+                    key={label}
+                    aria-pressed={playing && selected === i}
+                    onClick={() => choose(i)}
+                  >
+                    {playing && selected === i ? (
+                      <Pause />
+                    ) : i === 0 ? (
+                      <Play />
+                    ) : (
+                      <AudioLines />
+                    )}
+                    {label}
+                  </button>
+                ),
               )}
-              {label}
-            </button>
-          ))}
+            </div>
+            <audio
+              ref={audio}
+              onPlaying={() => play(true)}
+              onPause={() => play(false)}
+              onEnded={finish}
+            />
+          </aside>
+        </section>
+      </div>
+      <div
+        className="speechPanel"
+        data-open={selected >= 0}
+        inert={selected < 0}
+      >
+        <div>
+          {lastClip >= 0 && (
+            <div className="transcript" aria-live="polite">
+              <small>{failed ? t("audioUnavailable") : t("voiceover")}</small>{" "}
+              {data.answers[lastClip]}{" "}
+              <button
+                onClick={() => {
+                  cancelDismiss();
+                  audio.current.pause();
+                  set(-1);
+                }}
+              >
+                {t("close")}
+              </button>
+            </div>
+          )}
         </div>
-        <audio
-          ref={audio}
-          onPlaying={() => play(true)}
-          onPause={() => play(false)}
-          onEnded={() => play(false)}
-        />
-      </aside>
-      {selected >= 0 && (
-        <div className="transcript" aria-live="polite">
-          <small>{failed ? t("audioUnavailable") : t("voiceover")}</small>{" "}
-          {data.answers[selected]}{" "}
-          <button
-            onClick={() => {
-              audio.current.pause();
-              set(-1);
-            }}
-          >
-            {t("close")}
-          </button>
-        </div>
-      )}
+      </div>
     </>
   );
 }

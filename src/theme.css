@@ -56,7 +56,6 @@ h2 span {
 }
 .tint {
   background: var(--wash);
-  border-block: 1px solid var(--line);
 }
 .card,
 .choices button,
@@ -329,7 +328,7 @@ footer p {
   }
 }
 /* Keep the transcript out of the shared row that centres the introduction. */
-.hero .transcript {
+.speechPanel .transcript {
   grid-column: 1 / -1;
   width: min(100%, 78ch);
   max-width: none;
@@ -341,7 +340,7 @@ footer p {
   border-radius: 18px;
   overflow-wrap: anywhere;
 }
-.hero .transcript small {
+.speechPanel .transcript small {
   display: block;
   margin-bottom: 6px;
 }
@@ -721,7 +720,7 @@ footer .row {
   .toTop {
     width: 34px;
     height: 34px;
-    bottom: calc(28px + env(safe-area-inset-bottom));
+    bottom: calc(84px + env(safe-area-inset-bottom));
     right: 14px;
   }
   .toTop svg {
@@ -822,4 +821,106 @@ footer#contact {
   --action: #a0edc0;
   --action-over: #c1f8d7;
   --action-text: #0a3023;
+}
+
+.speechPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.36s ease-in-out,
+    opacity 0.24s ease;
+  overflow-anchor: none;
+}
+.speechPanel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.speechPanel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.speechPanel .transcript {
+  width: min(89%, 78ch);
+  margin-bottom: 26px;
+  border: 0;
+}
+.visual:has(.trade) {
+  background:
+    radial-gradient(ellipse at 25% 15%, #faffed, transparent 70%), #d8f2e6;
+}
+.trade {
+  transform: translateX(7%);
+  width: 81%;
+  aspect-ratio: 370/76;
+  background: url(/tradephal-light.svg) center/contain no-repeat;
+}
+[data-theme="dark"] .visual:has(.trade) {
+  background:
+    radial-gradient(ellipse at 15% 10%, #143f36, transparent 72%), #091c20;
+}
+[data-theme="dark"] .trade {
+  background-image: url(/tradephal-dark.svg);
+}
+:root {
+  --lift: #243d2b26;
+  --control: #fffef9;
+  --sheen: #ffffffa8;
+  --press: #d1e9d8;
+}
+:root[data-theme="dark"] {
+  --lift: #03090666;
+  --control: #263c33;
+  --sheen: #ffffff12;
+  --press: #315943;
+}
+.bar :is(.mode, .language),
+.choices button,
+.company .toggle,
+.more.outline {
+  border: 0;
+  background-color: var(--control);
+  background-image: linear-gradient(
+    160deg,
+    var(--sheen),
+    transparent 65%,
+    #00000008
+  );
+  box-shadow:
+    inset 0 1px 0 var(--sheen),
+    0 2px 0 var(--lift),
+    0 4px 10px #091e1510;
+  transition:
+    background-color 0.22s ease,
+    color 0.2s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
+}
+.bar :is(.mode, .language):hover,
+.choices button:hover,
+.more.outline:hover,
+.company button:hover .toggle {
+  background-color: var(--soft);
+  transform: translateY(-1px);
+}
+.choices button[aria-pressed="true"],
+.bar :is(.mode, .language):active,
+.more.outline:active,
+.company button[aria-expanded="true"] .toggle,
+.choices button:active {
+  color: var(--accent);
+  background-color: var(--press);
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px var(--lift);
+}
+@media (max-width: 820px) {
+  footer#contact .enquiry {
+    padding-bottom: 48px;
+  }
+  footer#contact .field:last-of-type textarea {
+    margin-bottom: 22px;
+  }
+  .toTop.atEnd {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
 }

@@ -5,8 +5,8 @@
   "instagram": "https://www.instagram.com/thesixftperspective/",
   "answers": [
     "Hi, I’m Yogesh, an engineer by profession, an athlete at heart and someone who genuinely enjoys figuring things out. I have a strong technical background with an engineering degree from the Army Institute of Technology. Raised with discipline and values in an army background, competing at the state level in basketball and other sports taught me discipline and teamwork. These days, I build web applications, primarily on the frontend, with full-stack experience and AI as part of my everyday toolkit. Enough about me though, tell me what you’re working on, and let’s figure out where I can make the biggest difference.",
-    "I build web applications with React, Next.js and TypeScript. Take a hotel search page. When you type a city, I wait for a pause before sending the request. When hundreds of hotels come back, I only render the rows you can see. I also build dashboards, connect sign-in and calendar services, and use tools like Claude and Copilot to help me test the tricky cases.",
-    "If your dashboard slows down as the data grows, I can help track down the cause. I also build new interfaces, connect them to your APIs, and make them work on smaller screens."
+    "I work mostly with React, Next.js and TypeScript. Say you’ve got thousands of bookings, and the screen freezes every time someone searches. I can trace the slowdown from the search box to the API, fix it, and test it with a list that big.",
+    "How much time does your team spend copying the same details from one tool to another? Show me how it works today. We can start with the part that takes the longest, automate it, and check how much time you actually save."
   ],
   "projects": [
     {
@@ -185,33 +185,24 @@
     }
   ],
   "skills": [
-    [
-      "Interfaces",
-      "React, Next.js, TypeScript, JavaScript, Tailwind CSS"
-    ],
+    ["Interfaces", "React, Next.js, TypeScript, JavaScript, Tailwind CSS"],
     [
       "Data & performance",
       "Redux Toolkit, AG Grid, virtualisation, lazy loading"
     ],
-    [
-      "Integrations",
-      "REST APIs, Firebase, AWS Amplify, Cognito, Zoho CRM"
-    ],
-    [
-      "Development tools",
-      "Claude, Codex, GitHub Copilot, Gemini"
-    ]
+    ["Integrations", "REST APIs, Firebase, AWS Amplify, Cognito, Zoho CRM"],
+    ["Development tools", "Claude, Codex, GitHub Copilot, Gemini"]
   ],
   "blog": "https://medium.com/@ballerbytes",
   "about": [
-    "My father served in the Army, so I grew up moving between Army Public Schools across India. A new school usually meant a new basketball court. Joining a game was the easiest way to get to know people.",
+    "Coming from an army background shaped how fast I adapt. I grew up moving between Army Public Schools across India. A new school usually meant a new basketball court. Joining a game was the easiest way to get to know people.",
     "I studied IT at the Army Institute of Technology in Pune. For four seasons I also designed our basketball jerseys in Photoshop. Seeing the whole team walk onto the court in something I’d designed is still one of my favourite memories.",
     "That interest in sport followed me into development. Kheldhaara started with a tennis group that needed a way to keep everyone up to date."
   ],
   "activities": [
     [
       "A new team in every city",
-      "I represented South West Delhi at the Delhi Senior State Championship and played basketball for Pune University. Making the Pune district team earned me an AWES sports scholarship. I also competed in netball and korfball, and AIT named me Best Sports Person."
+      "I represented South West Delhi at the Delhi Senior State Championship and played basketball for Pune University. I also competed in netball and korfball, volleball, squash and AIT named me Best Sports Person."
     ],
     [
       "This time, I choose the city",
@@ -238,7 +229,7 @@
     "availability": "Open to full-time & freelance work",
     "greeting": "Hi, I’m Yogesh",
     "frontendEngineer": "Frontend Engineer",
-    "summary": "I build fast, practical web apps with React and Next.js. At Tripjack, I reduced lag when scrolling through hotel search results. At IndianOil, I built tools to filter reports and export the figures teams needed.",
+    "summary": "I build web apps that make everyday work easier. From booking systems to reporting dashboards, I help teams speed up slow screens and cut out repetitive steps.",
     "blog": "Blog",
     "exploreWork": "Explore work",
     "projectProfile": "Project profile",

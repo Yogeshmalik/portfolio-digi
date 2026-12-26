@@ -109,21 +109,7 @@ export default function Projects() {
                   {p.image ? (
                     <img src={"/" + p.image} loading="lazy" alt="" />
                   ) : p.title === "TradePhal" ? (
-                    <div className="trade">
-                      <b>{p.title}</b>
-                      <svg viewBox="0 0 300 85" aria-hidden="true">
-                        <path
-                          d="M0 77L26 60L50 65L80 41L104 56L134 35L146 45L183 14L205 32L234 22L252 31L300 3V85H0"
-                          fill="#14504b"
-                        />
-                        <path
-                          d="M0 77L26 60L50 65L80 41L104 56L134 35L146 45L183 14L205 32L234 22L252 31L300 3"
-                          fill="none"
-                          stroke="#56e4b6"
-                          strokeWidth="3"
-                        />
-                      </svg>
-                    </div>
+                    <div className="trade" aria-hidden="true" />
                   ) : (
                     <Icon />
                   )}

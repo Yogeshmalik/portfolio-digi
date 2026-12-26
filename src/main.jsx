@@ -194,55 +194,46 @@ function App() {
       </a>
       <Header />
       <main>
-        <div className="heroScene">
-          <div className="sweeps" aria-hidden="true">
-            <i />
-            <i />
-          </div>
-          <section className="wrap hero">
-            <div>
-              <div className="available">
-                <i />
-                {t("availability")}
-              </div>
-              <h1>
-                {t("greeting")}
-                <span>.</span>
-              </h1>
-              <h3>
-                {t("frontendEngineer")} <span>·</span> React & Next.js
-              </h3>
-              <p>{t("summary")}</p>
-              <div className="socials">
-                {" "}
-                <a target="_blank" rel="noopener noreferrer" href={data.blog}>
-                  <FaMedium /> {t("blog")}
-                </a>
-                <a target="_blank" rel="noopener noreferrer" href={data.github}>
-                  <SiGithub /> GitHub
-                </a>
-              </div>
-              <div className="row">
-                <a className="primary" href="#work">
-                  {t("exploreWork")} <ArrowDown />
-                </a>
-                <a
-                  className="outline"
-                  href={
-                    isHindi
-                      ? "/Yogesh-Malik-HI.pdf"
-                      : "/Yogesh-Malik-Profile.pdf"
-                  }
-                  download
-                >
-                  <Download />
-                  {t("projectProfile")}
-                </a>
-              </div>
+        <Guide>
+          <div>
+            <div className="available">
+              <i />
+              {t("availability")}
             </div>
-            <Guide />
-          </section>
-        </div>
+            <h1>
+              {t("greeting")}
+              <span>.</span>
+            </h1>
+            <h3>
+              {t("frontendEngineer")} <span>·</span> React & Next.js
+            </h3>
+            <p>{t("summary")}</p>
+            <div className="socials">
+              {" "}
+              <a target="_blank" rel="noopener noreferrer" href={data.blog}>
+                <FaMedium /> {t("blog")}
+              </a>
+              <a target="_blank" rel="noopener noreferrer" href={data.github}>
+                <SiGithub /> GitHub
+              </a>
+            </div>
+            <div className="row">
+              <a className="primary" href="#work">
+                {t("exploreWork")} <ArrowDown />
+              </a>
+              <a
+                className="outline"
+                href={
+                  isHindi ? "/Yogesh-Malik-HI.pdf" : "/Yogesh-Malik-Profile.pdf"
+                }
+                download
+              >
+                <Download />
+                {t("projectProfile")}
+              </a>
+            </div>
+          </div>
+        </Guide>
         <Projects />
         <Experience />
         <About />{" "}

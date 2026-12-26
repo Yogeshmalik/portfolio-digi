@@ -297,8 +297,7 @@ footer .columns {
   place-items: center;
   overflow: hidden;
 }
-.visual img,
-.trade {
+.visual img {
   width: 87%;
   border-radius: 8px;
   box-shadow: 0 10px 22px #192c3022;
@@ -310,21 +309,6 @@ footer .columns {
 .v2,
 .v5 {
   background: #b5dfd5;
-}
-.trade {
-  background: #102124;
-  color: white;
-  overflow: hidden;
-  padding-top: 5%;
-  font-size: 20px;
-}
-.trade b {
-  padding-left: 7%;
-}
-.trade svg {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 .visual > svg {
   width: 58px;
@@ -835,12 +819,12 @@ h4 {
   margin-top: 18px;
 }
 .offcourt {
-  border-top: 1px solid var(--line);
-  padding-top: 36px;
+  padding-top: 42px;
   margin-top: 42px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 7%;
+  border-top: 1px solid var(--line);
 }
 .offcourt h3 {
   font-size: 21px;
@@ -880,8 +864,7 @@ footer .row a {
 }
 dialog[open],
 .show,
-.card:nth-child(n + 4),
-.transcript {
+.card:nth-child(n + 4) {
   animation: arrive 0.28s ease-in-out;
 }
 @keyframes arrive {
