@@ -143,43 +143,43 @@ export function About() {
         </div>
       </section>
       <section id="about" className="wrap">
-        <Landing>
-          <img
-            className="photo"
-            src="/profilepic.jpg"
-            loading="lazy"
-            alt={data.name}
-          />
-          <div>
-            <small>{t("newDelhiIndia")}</small>
-            <h2>
-              {t("aboutMe")}
-              <span>.</span>
-            </h2>
-          </div>
-        </Landing>
         <div className="aboutContent">
+          <Landing>
+            <img
+              className="photo"
+              src="/profilepic.jpg"
+              loading="lazy"
+              alt={data.name}
+            />
+            <div>
+              <small>{t("newDelhiIndia")}</small>
+              <h2>
+                {t("aboutMe")}
+                <span>.</span>
+              </h2>
+            </div>
+          </Landing>
           <div className="bio">
             {data.about.map((text) => (
               <p key={text}>{text}</p>
             ))}
           </div>
-          <div className="offcourt">
-            {data.activities.map(([title, body], i) => {
-              const Icon = [Trophy, MapPin][i] || MapPin;
-              return (
-                <div className="story" key={title}>
-                  <span className="storyIcon">
-                    <Icon aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{body}</p>
-                  </div>
+        </div>
+        <div className="offcourt">
+          {data.activities.map(([title, body], i) => {
+            const Icon = [Trophy, MapPin][i] || MapPin;
+            return (
+              <div className="story" key={title}>
+                <span className="storyIcon">
+                  <Icon aria-hidden="true" />
+                </span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })}
         </div>
       </section>
     </>
