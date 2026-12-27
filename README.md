@@ -1,13 +1,13 @@
-# Yogesh Singh Malik
+# Yogesh
 
 Frontend engineer in New Delhi. I build React and Next.js interfaces for booking tools, reporting dashboards and customer-facing websites.
 
 I worked on hotel search at Tripjack, internal reporting at IndianOil and onboarding for Elba at Novathes. Outside work, I play basketball and enjoy travelling.
 
-| Project | What I built |
-| --- | --- |
-| [Kheldhaara](https://kheldhaara.com) | Live updates for a tennis community |
-| [Novathes](https://kolsetu.com) | Multilingual pages and signup flows for Elba |
+| Project                                   | What I built                                                   |
+| ----------------------------------------- | -------------------------------------------------------------- |
+| [Kheldhaara](https://kheldhaara.com)      | Live updates for a tennis community                            |
+| [Novathes](https://kolsetu.com)           | Multilingual pages and signup flows for Elba                   |
 | [TradePhal](https://tradephal.vercel.app) | Calculators for net proceeds, target profit and purchase price |
 
 [GitHub](https://github.com/Yogeshmalik) · [Blog](https://medium.com/@ballerbytes) · [Instagram](https://www.instagram.com/thesixftperspective/) · ysmworking@gmail.com
