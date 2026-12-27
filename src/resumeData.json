@@ -12,17 +12,17 @@
     {
       "title": "Kheldhaara",
       "field": "Sports",
-      "summary": "Live updates for a tennis community.",
-      "detail": "A tennis group needed one place to keep up with activity on court. I connected the React interface to Firebase so members can see changes without refreshing the page.",
+      "summary": "Tournament management and live scoring for tennis academies.",
+      "detail": "I built Kheldhaara for players, coaches and organisers. Firebase keeps scores and player statistics in sync across the React app as matches progress.",
       "stack": "React · Firebase",
       "url": "https://kheldhaara.com",
       "image": "kheldhaara.jpg"
     },
     {
       "title": "Novathes",
-      "field": "Healthcare/Insurance SaaS",
-      "summary": "A multilingual website for a voice assistant.",
-      "detail": "I built the Next.js marketing pages and connected validated signup forms to Zoho CRM. The Elba dashboard was a separate part of my work, covering onboarding, permissions and Google Calendar. The company now operates as Kolsetu.",
+      "field": "AI communications",
+      "summary": "A multilingual website and lead capture system for Elba.",
+      "detail": "I built the original Novathes marketing site from scratch in Next.js, with reusable pages, consent controls, AWS integration, and Zoho CRM integration. Novathes now operates as Kolsetu.",
       "stack": "Next.js · Tailwind CSS",
       "url": "https://kolsetu.com/",
       "image": "elba-novathes.jpg"
@@ -30,8 +30,8 @@
     {
       "title": "TradePhal",
       "field": "Fintech",
-      "summary": "What’s left after trading fees and taxes?",
-      "detail": "I built TradePhal to answer three questions about selling shares in India. I kept the calculation engine separate from the interface so I could test each charge independently.",
+      "summary": "Net proceeds, target returns and buy limits for Indian equities.",
+      "detail": "I built three calculators around one Decimal.js engine. The same broker charges and tax rules apply whether you start with a sale price or work backwards from a profit target.",
       "stack": "React · Vite · Node.js",
       "url": "https://tradephal.vercel.app/",
       "image": "",
@@ -56,17 +56,17 @@
     {
       "title": "Veerpath",
       "field": "Education",
-      "summary": "Student enquiries for a defence academy.",
-      "detail": "I built responsive forms for Veerpath Defence Academy. Field-level checks let students correct missing or invalid details before they submit an enquiry.",
-      "stack": "Forms · Validation",
+      "summary": "An admissions enquiry flow for defence aspirants.",
+      "detail": "I built the academy’s web application and designed forms that flag incomplete or invalid entries beside the relevant field, before students submit. It routed to google ads and Hubspot integration",
+      "stack": "Responsive UI · Form validation",
       "url": "https://www.veerpath.com/",
       "image": "veerpath.jpg"
     },
     {
       "title": "SSYStem PG",
       "field": "Housing",
-      "summary": "A place to explore accommodation in Gurugram.",
-      "detail": "I built a mobile-friendly website for SSYStem PG so prospective residents can browse the property, see the amenities and get in touch.",
+      "summary": "Mobile property listings for prospective residents in Gurugram.",
+      "detail": "I organised room photos, amenities and location details into a mobile layout so visitors can assess the property and contact the operator directly.",
       "stack": "Responsive web design",
       "url": "https://pg-ssys.vercel.app/",
       "image": "ssys.jpg"
@@ -74,17 +74,17 @@
     {
       "title": "Elba Light",
       "field": "Marketing",
-      "summary": "A look inside the Elba marketing frontend.",
-      "detail": "This is a code sample from the Novathes work. It shows how I organised responsive landing pages for medical practices using Next.js, Tailwind CSS and motion.",
+      "summary": "A product site for Elba’s medical appointment, Insurance, Generic assistant.",
+      "detail": "I built responsive Next.js pages that walk clinics through call handling and appointment scheduling, also for insurance and personal assistant using Tailwind CSS for layout and Framer Motion for transitions.",
       "stack": "Next.js · Framer Motion",
-      "url": "askelbalight",
+      "url": "https://askelbalight.vercel.app/",
       "image": ""
     },
     {
       "title": "Redux Toolkit",
       "field": "Developer demo",
-      "summary": "The same state problem, two approaches.",
-      "detail": "I compared classic Redux and Redux Toolkit in JavaScript and added a React example with Vite. The examples show where actions, reducers and store configuration change.",
+      "summary": "A side-by-side comparison of Redux and Redux Toolkit.",
+      "detail": "I implemented the same state updates in plain Redux and Toolkit, then wired the Toolkit store into React. The examples isolate what changes in the actions, reducers and store setup.",
       "stack": "Redux · JavaScript",
       "url": "redux-toolkit-demo",
       "image": ""
@@ -92,10 +92,10 @@
     {
       "title": "Kilam GPT",
       "field": "Conversational UI",
-      "summary": "A chat interface that keeps questions and replies together.",
-      "detail": "I built a chat experience around a client and server. The interface keeps questions and responses together so you can follow the conversation.",
+      "summary": "A conversational interface backed by a separate server.",
+      "detail": "I connected the chat client to a server that handles prompts and responses. Each reply stays with its question, and users can reset the conversation in one step.",
       "stack": "Chat · Web app",
-      "url": "kilam-gpt",
+      "url": "https://kilam-gpt.vercel.app/",
       "image": ""
     }
   ],
@@ -107,11 +107,11 @@
       "projects": [
         [
           "iSmart 2.0",
-          "I helped migrate a legacy reporting portal to React and Tailwind CSS. Senior officers could navigate reports by role, filter data in reusable AG Grid tables and export results to Excel or PDF."
+          "Rebuilt reporting in React for senior officers and operations at Panipat’s PTA plant and Paradip Refinery, Odisha. Three teams adopted my reusable AG Grid table; could navigate reports by role, filter data in and export results to Excel or PDF."
         ],
         [
-          "Indian Oil RFC",
-          "I built screens in Next.js for permission requests that needed approval at different levels of the organisation."
+          "IndianOil RFC",
+          "Built Next.js screens that route permission requests through multiple levels of approval."
         ]
       ]
     },
@@ -122,34 +122,34 @@
       "projects": [
         [
           "Hotels & Pluto dashboard",
-          "I worked on hotel search, carts and booking amendments. I debounced search requests and used virtualisation so long result lists only rendered the rows in view."
+          "I worked on hotel search, carts and booking amendments. Cut load time for large hotel listings by 20% with virtualised results. Debounced autocomplete requests and built booking amendment flows."
         ],
         [
-          "React migration",
-          "I moved class components to hooks during the React 16 to 18 upgrade, migrated state to Redux Toolkit and added Google Analytics events to the booking flow."
+          "React 16 to 18",
+          "Migrated class components to hooks and Redux Toolkit. Added Google analytics events to track the booking journey."
         ]
       ]
     },
     {
       "name": "Consulting",
-      "field": "Healthcare, education & housing",
+      "field": "SaaS, education & housing",
       "logo": "",
       "projects": [
         [
-          "Novathes · Elba",
-          "I worked on practice onboarding, role-based access and Google Calendar sync. I used AWS Amplify and Cognito to connect the dashboard to each practice’s account."
+          "Novathes · Elba portal",
+          "Built dashboard views that turn every data into useful information. Integrated Google Calendar, role-based access and automated onboarding with AWS Cognito and Lambda."
         ],
         [
-          "Novathes · Business website",
-          "I built multilingual Next.js pages and connected newsletter and waitlist forms to Zoho CRM. Novathes now operates as Kolsetu."
+          "Novathes · Marketing site",
+          "Built the original multilingual Next.js site from scratch and routed waitlist and newsletter signups directly into Zoho CRM and AWS."
         ],
         [
           "Veerpath Defence Academy",
-          "I built application forms for students and added field-level validation so they could correct entries before submitting."
+          "Built the academy’s web app with field-level validation for student enquiries."
         ],
         [
           "SSYStem PG",
-          "I built a responsive housing website for people looking for accommodation in Gurugram."
+          "Built a mobile site connecting room details and amenities with direct enquiries."
         ]
       ]
     },
@@ -160,15 +160,15 @@
       "projects": [
         [
           "Relysia · Bitcoin wallet",
-          "I connected wallet screens to APIs and fixed issues in existing user flows."
+          "Integrated wallet APIs into the frontend and resolved errors in existing user flows."
         ],
         [
           "BSV Blockchain",
-          "I worked on React interfaces and integrated third-party applications."
+          "Connected third-party applications to React interfaces across the BSV platform."
         ],
         [
           "AI Forge London · MATRX",
-          "I built dynamic forms and reusable components for the MATRX web application."
+          "Built reusable form components for screens with dynamic fields."
         ]
       ]
     },
@@ -179,7 +179,7 @@
       "projects": [
         [
           "Assessment platform",
-          "I built responsive React and Tailwind CSS screens, connected them to Firestore and used Firebase Storage and Hosting."
+          "Built React assessment screens backed by Firestore, with Firebase Storage for files and Firebase Hosting for deployment."
         ]
       ]
     }
@@ -195,7 +195,7 @@
   ],
   "blog": "https://medium.com/@ballerbytes",
   "about": [
-    "I am an army BRAT, so I grew up moving between Army Public Schools across India. A new school usually meant a new basketball court. Joining a game was the easiest way to get to know people.",
+    "I am an Army BRAT, so I grew up moving between Army Public Schools across India. A new school usually meant a new basketball court. Joining a game was the easiest way to get to know people.",
     "I studied IT at the Army Institute of Technology in Pune. For four seasons I also designed our basketball jerseys in Photoshop. Seeing the whole team walk onto the court in something I’d designed is still one of my favourite memories."
   ],
   "activities": [
@@ -219,7 +219,7 @@
     "invalidEmail": "Enter an email like name@example.com.",
     "missingMessage": "Please write a message.",
     "invalidPhone": "Enter 7–15 digits or leave this blank.",
-    "title": "Yogesh (yogeshsm) | React & Next.js Frontend Engineer",
+    "title": "Yogesh SM | React & Next.js Frontend Engineer",
     "backToTop": "Back to top",
     "firstName": "Yogesh",
     "contactAction": "Let’s talk.",
