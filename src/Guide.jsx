@@ -42,9 +42,6 @@ export default function Guide({ children, flying }) {
     enabled = useRef(flying);
   const [place, move] = useState(0);
   useEffect(() => {
-    try {
-      enabled.current = localStorage.getItem("ysm.flight") !== "off";
-    } catch {}
     controller.current = follow(pilot.current, scene, enabled, (index) => {
       audio.current.pause();
       clearTimeout(dismiss.current);
@@ -56,7 +53,8 @@ export default function Guide({ children, flying }) {
     return () => controller.current.dispose();
   }, []);
   useEffect(() => {
-    if (flying !== null) enabled.current = flying;
+    enabled.current = flying;
+    scene.current?.motion(flying);
     controller.current?.wake();
   }, [flying, ready]);
   const audio = useRef(null);
@@ -67,6 +65,7 @@ export default function Guide({ children, flying }) {
   // Each digit represents 50 ms of audio amplitude. Read the playback clock so pause and replay stay in sync.
   useEffect(() => {
     if (
+      !flying ||
       !playing ||
       selected < 0 ||
       matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -87,7 +86,7 @@ export default function Guide({ children, flying }) {
       clearInterval(timer);
       node.style.removeProperty("--jaw");
     };
-  }, [selected, playing, isHindi]);
+  }, [selected, playing, isHindi, flying]);
   const [lastClip, remember] = useState(-1);
   const dismiss = useRef();
   const cancelDismiss = () => clearTimeout(dismiss.current);

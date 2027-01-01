@@ -1175,9 +1175,6 @@ html[lang="hi"] :is(h1, h2, h3, h4, .brand, .role b) {
   line-height: 1.32;
   letter-spacing: -0.018em;
 }
-html[lang="hi"] :is(h1, h2) span {
-  display: none;
-}
 html[lang="hi"] small {
   letter-spacing: 0.01em;
   font-size: 14px;

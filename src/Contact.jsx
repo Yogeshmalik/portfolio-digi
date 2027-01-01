@@ -60,7 +60,7 @@ export default function Contact() {
         <div>
           <Landing>
             <small>{t("contact")}</small>
-            <h2>{t("contactAction")}</h2>
+            <h2>{t("contactAction")}<span>.</span></h2>
           </Landing>
           <p>{t("contactPrompt")}</p>
           <div className="mail">

@@ -14,8 +14,8 @@
   --action-text: #fff;
   --social: #111;
   --social-over: #075b42;
-  --court: #e0ebda;
-  --court-line: #a5c2aa;
+  --court: #ffe6c7;
+  --court-line: #da944e;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -34,8 +34,8 @@
   --action-text: #0b2d20;
   --social: white;
   --social-over: #a0edc0;
-  --court: #1c3b30;
-  --court-line: #457360;
+  --court: #432f23;
+  --court-line: #a55b2b;
 }
 .hero h1 {
   font-size: clamp(40px, 5.1vw, 68px);
@@ -52,7 +52,9 @@ html[lang="hi"] .hero h1 {
 }
 .hero h1 span,
 h2 span {
-  color: var(--mark);
+  color: #ff8724;
+  letter-spacing: 0;
+  font-family: "Manrope Variable", sans-serif;
 }
 .tint {
   background: var(--wash);
@@ -63,7 +65,7 @@ h2 span {
 .mode,
 .skip {
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 0;
   color: var(--ink);
 }
 .card {
@@ -174,11 +176,12 @@ footer p {
   border-color: transparent;
 }
 .stage::before {
-  background: var(--court);
-  border: 1px solid var(--court-line);
-  box-shadow:
-    inset 0 0 0 7px var(--court),
-    inset 0 0 0 8px var(--court-line);
+  background:
+    radial-gradient(ellipse at 40% 30%, #ffb76033, transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 19px, #ae55100c 19px 20px),
+    var(--court);
+  border: none;
+  box-shadow: inset 0 0 24px #cd640f21, 0 12px 36px #a1571012;
 }
 .stage::after {
   content: "";
@@ -336,7 +339,7 @@ footer p {
   padding: 18px 22px;
   color: var(--muted);
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 18px;
   overflow-wrap: anywhere;
 }
@@ -363,7 +366,7 @@ footer p {
   color: #ffd094;
 }
 .card:hover {
-  border-color: var(--accent);
+  box-shadow: 0 12px 30px #071a1220;
   color: var(--ink);
 }
 .visual {
@@ -942,4 +945,29 @@ footer#contact {
   header .bar .actions {
     gap: clamp(10px, 3.5vw, 18px);
   }
+}
+
+/* Keep layout and anchor scrolling intact when decorative motion is paused. */
+html[data-motion-off] *,
+html[data-motion-off] *::before,
+html[data-motion-off] *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+html[data-motion-off] .avatar { cursor: pointer; }
+html[data-motion-off] .flightSwitch img { transform: none; }
+html[data-motion-off] :is(dialog, .show, .receipt, .card, .speechPanel, .transcript) {
+  animation: none !important;
+}
+
+.hero .row a.outline,
+.hero .row a.outline:hover {
+  border: none;
+  background-color: var(--control);
+  color: var(--ink);
+  box-shadow: 0 2px 0 var(--lift), 0 4px 12px #091e1510;
+}
+.hero .row a.outline:hover {
+  background-color: var(--soft);
+  color: var(--accent);
 }

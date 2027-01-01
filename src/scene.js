@@ -160,7 +160,7 @@ export function mount(canvas, guide, onLoss, onReady) {
     jersey.needsUpdate = true;
     materials.get(gold).color.setHex(dark ? gold : 0x58249a);
     materials.get(trim).color.setHex(dark ? gold : 0x58249a);
-    dirty = true;
+    invalidate();
   }
   // Sections of a continuous head, from the chin up to the crown.
   const levels = [
@@ -635,7 +635,8 @@ export function mount(canvas, guide, onLoss, onReady) {
   }
   ball.rotation.order = "YXZ";
   // A dribble, hand-to-hand pass and finger spin share the same ball and hand positions.
-  let lift = 0,
+  let impact = 0,
+    lift = 0,
     bank = 0,
     stop = 0,
     activity = 0;
@@ -665,8 +666,13 @@ export function mount(canvas, guide, onLoss, onReady) {
   }
   function pose(t) {
     stream(t);
-    rig.rotation.x = -0.16 * lift;
-    rig.rotation.z = -bank * 0.12;
+    // In profile, pitch the shoulders forward and keep the nose on the
+    // flight path. The camera sees the side of the model, not a flat spin.
+    const profile = Math.abs(sin(facing.rotation.y)) * lift;
+    rig.rotation.x = (0.31 * profile - 0.16) * lift + 0.19 * impact;
+    rig.scale.y = 1 - 0.065 * impact;
+    rig.position.y = -0.12 * impact;
+    rig.rotation.z = -bank * 0.12 * (1 - profile);
     const cycle =
       activity === 1 || activity === 3
         ? 1.2 + 0.86 * sin(t * 1.6)
@@ -692,7 +698,7 @@ export function mount(canvas, guide, onLoss, onReady) {
       -0.93 + 1.61 * spin - 1.18 * bounce + 0.46 * arc + 0.029 * sin(t * 4);
     ball.position.set(x, y, 1.01 + 0.46 * arc);
     const wave = activity === 5 ? 1 : 0;
-    const carry = Math.max(lift, wave);
+    const carry = Math.max(lift, wave, impact);
     ball.position.lerp(V(-1.06, -1.17, 1.13), carry);
     ball.rotation.set(
       0.21 + 0.18 * sin(t * 2),
@@ -727,6 +733,8 @@ export function mount(canvas, guide, onLoss, onReady) {
           wave,
         );
         hand.lerp(V(1.18, 0.91, 0.34), lift);
+        hand.lerp(V(0.68, 0.28, 1.97), profile);
+        hand.lerp(V(0.81, -2.04, 1.15), impact);
       }
       arm(hand, spin * weight * (1 - carry), {
         dribble: dribble * weight * (1 - carry),
@@ -734,14 +742,14 @@ export function mount(canvas, guide, onLoss, onReady) {
         carry,
       });
     });
-    const talking = guide.classList.contains("talking"),
+    const talking = moving && guide.classList.contains("talking"),
       jaw = talking
         ? parseFloat(guide.style.getPropertyValue("--jaw")) || 0.24
         : 0.4;
-    const glance = talking ? 0.06 : 0.88 * arc + 0.4 * bounce;
+    const glance = (talking ? 0.06 : 0.88 * arc + 0.4 * bounce) * (1 - profile);
     body.position.y = 0.035 * sin(t * 2.3) - 0.052 * bounce;
     head.rotation.set(
-      0.014 + 0.08 * glance + (talking ? 0.045 * sin(5 * t) : 0),
+      0.014 + 0.19 * impact + 0.08 * glance + (talking ? 0.045 * sin(5 * t) : 0),
       x * glance * 0.102,
       0.02 * sin(1.7 * t),
     );
@@ -766,13 +774,20 @@ export function mount(canvas, guide, onLoss, onReady) {
     elapsed = 0,
     dirty = true;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  function rotate(dx) {
-    rig.rotation.y = (rig.rotation.y + dx * 0.012) % (2 * PI);
+  let moving = true;
+  function invalidate() {
     dirty = true;
+    if (visible && !frame) frame = requestAnimationFrame(paint);
+  }
+  reduce.addEventListener("change", invalidate);
+  function rotate(dx) {
+    if (!moving) return;
+    rig.rotation.y = (rig.rotation.y + dx * 0.012) % (2 * PI);
+    invalidate();
   }
   const reset = () => {
     rig.quaternion.identity();
-    dirty = true;
+    invalidate();
   };
   function down(e) {
     drag = [e.clientX, e.clientY];
@@ -809,10 +824,11 @@ export function mount(canvas, guide, onLoss, onReady) {
   });
   let firstFrame = true;
   function paint(now) {
+    frame = 0;
     if (!visible) return;
-    frame = requestAnimationFrame(paint);
+    if (moving && !reduce.matches) frame = requestAnimationFrame(paint);
     if (!dirty && (reduce.matches || now - last < (stop ? 48 : 32))) return;
-    if (!firstFrame && !reduce.matches)
+    if (!firstFrame && moving && !reduce.matches)
       elapsed += Math.min(0.12, (now - last) / 1000);
     last = now;
     dirty = false;
@@ -848,7 +864,7 @@ export function mount(canvas, guide, onLoss, onReady) {
         6.9,
       false,
     );
-    dirty = true;
+    invalidate();
   }
   const resize = new ResizeObserver(resizeCanvas);
   resize.observe(canvas);
@@ -856,21 +872,36 @@ export function mount(canvas, guide, onLoss, onReady) {
     if (entry.isIntersecting === visible) return;
     visible = entry.isIntersecting;
     if (visible) {
-      dirty = true;
-      frame = requestAnimationFrame(paint);
-    } else cancelAnimationFrame(frame);
+      invalidate();
+    } else {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
   });
   io.observe(canvas);
-  frame = requestAnimationFrame(paint);
+  invalidate();
   return {
-    flight(amount, tilt, place, turn = 0) {
+    motion(active) {
+      if (moving === active) return;
+      moving = active;
+      last = performance.now();
+      if (!moving) {
+        elapsed = 0;
+        drag = null;
+        reset();
+      }
+      invalidate();
+    },
+    flight(amount, tilt, place, turn = 0, compression = 0) {
       if (
+        compression === impact &&
         amount === lift &&
         bank === tilt &&
         place === stop &&
         turn === facing.rotation.y
       )
         return;
+      impact = compression;
       facing.rotation.y = turn;
       const small = Boolean(stop && !lift);
       stop = place;
@@ -879,11 +910,12 @@ export function mount(canvas, guide, onLoss, onReady) {
       if (lift > 0.94 || !lift) activity = place;
       if (small !== Boolean(stop && !lift)) resizeCanvas();
       if (lift) rig.rotation.y *= 1 - lift;
-      dirty = true;
+      invalidate();
     },
     reset,
     key,
     dispose() {
+      reduce.removeEventListener("change", invalidate);
       cancelAnimationFrame(frame);
       resize.disconnect();
       themeObserver.disconnect();

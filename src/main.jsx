@@ -198,19 +198,19 @@ function Header({ flying, onFlight }) {
 }
 
 function App() {
-  const [flying, setFlying] = useState(null);
+  const [flying, setFlying] = useState(true);
   useEffect(() => {
-    try {
-      setFlying(localStorage.getItem("ysm.flight") !== "off");
-    } catch {
-      setFlying(true);
+    const root = document.documentElement;
+    root.toggleAttribute("data-motion-off", !flying);
+    if (!flying) {
+      document.querySelectorAll(".company").forEach((company) => {
+        company.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+      });
     }
-  }, []);
+    return () => root.removeAttribute("data-motion-off");
+  }, [flying]);
   function toggleFlight() {
-    setFlying(!flying);
-    try {
-      localStorage.setItem("ysm.flight", flying ? "off" : "on");
-    } catch {}
+    setFlying((active) => !active);
   }
 
   const { isHindi, t, data } = useLanguage();
@@ -219,7 +219,7 @@ function App() {
       <a href="#work" className="skip">
         {t("skipToWork")}
       </a>
-      <Header flying={flying !== false} onFlight={toggleFlight} />
+      <Header flying={flying} onFlight={toggleFlight} />
       <main>
         <Guide flying={flying}>
           <div>

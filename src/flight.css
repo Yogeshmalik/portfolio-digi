@@ -105,12 +105,15 @@
   padding-block: clamp(46px, 6vw, 82px);
 }
 .aboutContent {
+  max-width: 990px;
+  margin-inline: auto;
   display: grid;
-  grid-template-columns: 35% minmax(0, 1fr);
+  grid-template-columns: 34% minmax(0, 1fr);
   align-items: center;
   gap: clamp(32px, 5vw, 68px);
 }
 #about .landingRow {
+  position: relative;
   margin: 0;
   align-items: flex-start;
 }
@@ -347,5 +350,24 @@ html[lang="hi"] .story h3 {
   }
   .bar .actions {
     gap: 3px;
+  }
+}
+
+
+@media (min-width: 821px) {
+  #about .bio {
+    text-align: right;
+    justify-items: end;
+    padding-inline-start: clamp(12px, 2.5vw, 36px);
+  }
+  #about .landing {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 48%;
+  }
+  html[data-motion-off] .aboutContent {
+    grid-template-columns: 26% minmax(0, 1fr);
+    max-width: 910px;
   }
 }

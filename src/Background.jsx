@@ -38,7 +38,8 @@ function Company({ company, index }) {
     node.getAnimations?.().forEach((animation) => animation.cancel());
     const target = open ? 0 : node.firstElementChild.offsetHeight;
     set(!open);
-    if (!node.animate || matchMedia("(prefers-reduced-motion: reduce)").matches)
+    if (document.documentElement.hasAttribute("data-motion-off") ||
+        !node.animate || matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
     // Start from the rendered height, including when a click interrupts a transition.
     node.animate([{ height: height + "px" }, { height: target + "px" }], {
