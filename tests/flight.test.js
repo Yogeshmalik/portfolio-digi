@@ -92,3 +92,28 @@ test("an interrupted leftward flight turns through the nearest back view", () =>
   assert.equal(turnForFlight(0.5, true, -Math.PI / 2), -Math.PI);
   assert.equal(Math.abs(turnForFlight(1, true, -Math.PI / 2)), 0);
 });
+
+test("return-to-home flies upward, crosses high and lands in a controlled descent", () => {
+  const from = { x: 220, y: 610, scale: 1 / 3 };
+  const to = { x: 740, y: 410, scale: 1 };
+  const pose = (t) => flightPose(t, from, to, 1000, 800, true, true);
+  assert.equal(pose(0).x, from.x);
+  assert.equal(pose(0).y, from.y);
+  assert.ok(pose(0.2).y < from.y - 100, "the first beat should climb visibly");
+  assert.ok(pose(0.55).y < to.y - 80, "the traverse should stay above the landing point");
+  assert.ok(pose(0.86).y > pose(0.55).y, "the final beat should descend");
+  const end = pose(1);
+  assert.equal(end.x, to.x);
+  assert.equal(end.y, to.y);
+  assert.equal(end.scale, to.scale);
+  assert.equal(end.settle, 0);
+});
+
+test("the return-to-home turn keeps a side view, then eases into a three-quarter landing", () => {
+  const side = turnForFlight(0.45, true, 0, 0.96, true);
+  const landing = turnForFlight(1, true, 0, 0.96, true);
+  assert.ok(side > 0.9 && side < 1.0);
+  assert.ok(landing > 0.2 && landing < 0.26);
+  const mirrored = turnForFlight(0.45, true, 0, -0.96, true);
+  assert.ok(Math.abs(side + mirrored) < 1e-9);
+});

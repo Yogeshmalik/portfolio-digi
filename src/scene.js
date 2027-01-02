@@ -569,6 +569,40 @@ export function mount(canvas, guide, onLoss, onReady) {
       });
     };
   });
+  // Twin micro-thrusters stay hidden during normal poses and flare only for
+  // the final rocket-style touchdown at the hero stage.
+  const thrusters = [-1, 1].map((side) => {
+    const mount = group(body, side * 0.105, -2.425, 0.17);
+    mesh(mount, new T.CylinderGeometry(0.066, 0.076, 0.13, 12), 0x424a49);
+    const rim = mesh(mount, new T.TorusGeometry(0.071, 0.014, 8, 18), 0xb8c5b9);
+    rim.rotation.x = PI / 2;
+    const outer = new T.Mesh(
+      new T.ConeGeometry(0.126, 0.57, 14),
+      new T.MeshBasicMaterial({
+        color: 0xff7130,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+      }),
+    );
+    outer.rotation.z = PI;
+    outer.position.y = -0.285;
+    mount.add(outer);
+    const inner = new T.Mesh(
+      new T.ConeGeometry(0.064, 0.39, 12),
+      new T.MeshBasicMaterial({
+        color: 0xffd36a,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+      }),
+    );
+    inner.rotation.z = PI;
+    inner.position.y = -0.2;
+    mount.add(inner);
+    mount.visible = false;
+    return { mount, outer, inner, side };
+  });
   const ball = group(rig),
     r = 0.561;
   // Seamless pebble grain and dark recessed channels on a full-size court ball.
@@ -638,6 +672,7 @@ export function mount(canvas, guide, onLoss, onReady) {
   let impact = 0,
     lift = 0,
     bank = 0,
+    rocket = 0,
     stop = 0,
     activity = 0;
   // The back of the hood unfolds into a small rippling panel, with no cloth solver.
@@ -666,6 +701,18 @@ export function mount(canvas, guide, onLoss, onReady) {
   }
   function pose(t) {
     stream(t);
+    thrusters.forEach(({ mount, outer, inner, side }) => {
+      const flicker = 0.84 + 0.16 * sin(t * 46 + side * 0.8);
+      mount.visible = rocket > 0.025;
+      outer.material.opacity = 0.84 * rocket;
+      inner.material.opacity = 0.96 * rocket;
+      outer.scale.set(
+        0.88 + 0.16 * flicker,
+        0.82 + 0.34 * flicker,
+        0.88 + 0.16 * flicker,
+      );
+      inner.scale.set(0.92, 0.78 + 0.28 * flicker, 0.92);
+    });
     // In profile, pitch the shoulders forward and keep the nose on the
     // flight path. The camera sees the side of the model, not a flat spin.
     const profile = Math.abs(sin(facing.rotation.y)) * lift;
@@ -892,16 +939,18 @@ export function mount(canvas, guide, onLoss, onReady) {
       }
       invalidate();
     },
-    flight(amount, tilt, place, turn = 0, compression = 0) {
+    flight(amount, tilt, place, turn = 0, compression = 0, boost = 0) {
       if (
         compression === impact &&
         amount === lift &&
         bank === tilt &&
         place === stop &&
-        turn === facing.rotation.y
+        turn === facing.rotation.y &&
+        boost === rocket
       )
         return;
       impact = compression;
+      rocket = boost;
       facing.rotation.y = turn;
       const small = Boolean(stop && !lift);
       stop = place;
